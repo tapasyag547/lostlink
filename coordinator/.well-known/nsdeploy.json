@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lostlink_coordinator",
+      "front_man": "lostlink_coordinator",
+      "aliases": [
+        "lostlink_coordinator"
+      ],
+      "url": "lostlink_coordinator"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

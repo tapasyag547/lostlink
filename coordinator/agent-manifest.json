@@ -1,0 +1,82 @@
+{
+  "brand": "LostLink Coordinator (Demo)",
+  "networks": [
+    {
+      "name": "lostlink_coordinator",
+      "front_man": "lostlink_coordinator",
+      "hocon": "./lostlink_coordinator.network.json",
+      "description": "Report a lost item once, search four independent fictional demo partners (Airport, Hotel, Taxi, Mall) with your consent, rank matches deterministically, and open each partner's claim desk.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I lost a black leather wallet with a metallic clasp near Terminal 2 on 2026-12-12. Can you check the airport?",
+        "I misplaced wireless noise-cancelling headphones between the airport and my hotel yesterday. Please search relevant partners.",
+        "Which lost-and-found partner desks are connected to LostLink, and what are their links?",
+        "Save a lost-item report for my olive canvas backpack lost in Terminal 3 on 2026-12-13.",
+        "Can you verify my ownership and submit a claim for AIR-2026-0412 right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083",
+    "http://127.0.0.1:8084",
+    "http://127.0.0.1:8085"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the four approved LostLink demo partner origins in allowed_peers after visitor consent, plus local-only page actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lostlink_coordinator",
+    "front_man": "lostlink_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c1f22"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lostlink_coordinator",
+        "front_man": "lostlink_coordinator",
+        "aliases": [
+          "lostlink_coordinator"
+        ],
+        "url": "lostlink_coordinator"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_coordinator_state",
+      "save_lost_report",
+      "rank_matches"
+    ]
+  }
+}

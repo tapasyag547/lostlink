@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "airport_lost_found",
+      "front_man": "airport_lost_found_agent",
+      "aliases": [
+        "airport_lost_found",
+        "airport_lost_found_agent"
+      ],
+      "url": "airport_lost_found"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

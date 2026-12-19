@@ -1,9 +1,9 @@
-# LostLink — Approved System Architecture
+# LostLink — System Architecture
 
-**Project:** LostLink – Lost anywhere. Found everywhere.  
-**Specification Baseline:** Worldwide Agentic Web MVP Profile 0.3 (`docs/worldwide_agentic_web_mvp_spec.md`) and `skills/agentify-website`  
-**Status:** Approved Architecture (Day 1)  
-**Scope:** Static, browser-executed multi-agent hackathon demonstration using fictional data only.
+- **Project:** LostLink — Lost anywhere. Found everywhere.
+- **Specification Baseline:** Worldwide Agentic Web MVP Profile 0.3 (`docs/worldwide_agentic_web_mvp_spec.md`) and `skills/agentify-website`
+- **Implementation Status:** Coordinator (`coordinator/`) and Airport Partner (`airport/`) are operational; Hotel, Taxi, and Mall remain planned integrations.
+- **Scope:** Non-production static, browser-executed multi-agent demonstration using fictional data only.
 
 ---
 
@@ -83,13 +83,13 @@ flowchart TB
 
 ## 3. Website Responsibilities & Network Configurations
 
-| Website | Network Name & Front Agent | `peer_policy` / `allowed_peers` | Local Actions (`site-actions.js`) | Bridge Actions (`bridge-actions.js`) | Bridge `callerOrigins` |
-|---|---|---|---|---|---|
-| **LostLink Coordinator** | `lostlink_coordinator` / `lostlink_coordinator` | `closed` / `[Airport, Hotel, Taxi, Mall origins]` | `get_coordinator_state` (`read`), `save_lost_report` (`write`), `rank_matches` (`read`) | None | N/A |
-| **Airport Agent** *(Skyline International Airport — Demo)* | `airport_lost_found` / `airport_lost_found_agent` | `closed` / `[]` | `get_desk_info` (`read`), `search_found_items` (`read`), `submit_claim_request` (`irreversible`, simulated local demo workflow) | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
-| **Hotel Agent** *(Harborview Grand Hotel — Demo)* | `hotel_lost_found` / `hotel_lost_found_agent` | `closed` / `[]` | `get_desk_info` (`read`), `search_found_items` (`read`), `submit_claim_request` (`irreversible`, simulated local demo workflow) | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
-| **Taxi Agent** *(MetroCab Co-op — Demo)* | `taxi_lost_found` / `taxi_lost_found_agent` | `closed` / `[]` | `get_desk_info` (`read`), `search_found_items` (`read`), `submit_claim_request` (`irreversible`, simulated local demo workflow) | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
-| **Mall Agent** *(Westgate Galleria Mall — Demo)* | `mall_lost_found` / `mall_lost_found_agent` | `closed` / `[]` | `get_desk_info` (`read`), `search_found_items` (`read`), `submit_claim_request` (`irreversible`, simulated local demo workflow) | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
+| Website | Network Name & Front Agent | Status | `peer_policy` / `allowed_peers` | Local Actions (`site-actions.js`) | Bridge Actions (`bridge-actions.js`) | Bridge `callerOrigins` |
+|---|---|---|---|---|---|---|
+| **LostLink Coordinator** | `lostlink_coordinator` / `lostlink_coordinator` | **Operational** | `closed` / `[Airport, Hotel, Taxi, Mall origins]` | `get_coordinator_state` (`read`), `save_lost_report` (`write`), `rank_matches` (`write`, updates visible results panels) | None | N/A |
+| **Airport Partner** *(Skyline International Airport — Demo)* | `airport_lost_found` / `airport_lost_found_agent` | **Operational** | `closed` / `[]` | `get_desk_info` (`read`), `search_found_items` (`read`), `check_claim_status` (`read`), `submit_lost_report` (`irreversible`, simulated local demo workflow) | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
+| **Hotel Partner** *(Harborview Grand Hotel — Demo)* | `hotel_lost_found` / `hotel_lost_found_agent` | **Planned** | `closed` / `[]` | Planned | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
+| **Taxi Partner** *(MetroCab Co-op — Demo)* | `taxi_lost_found` / `taxi_lost_found_agent` | **Planned** | `closed` / `[]` | Planned | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
+| **Mall Partner** *(Westgate Galleria Mall — Demo)* | `mall_lost_found` / `mall_lost_found_agent` | **Planned** | `closed` / `[]` | Planned | `search_found_items` (`read`), `get_desk_info` (`read`) | Exact Coordinator origin only (`["http://localhost:8081"]` locally) |
 
 ---
 
@@ -100,12 +100,12 @@ flowchart TB
 | Site | Local Origin | Published Network URL (Local) | Partner Claim Page Base URL (Local) | Local Cookie Isolation Role |
 |---|---|---|---|---|
 | **LostLink Coordinator** | `http://localhost:8081` | `http://localhost:8081/lostlink_coordinator` | *(None — links out to partners)* | Runs on `localhost` so the runtime's loopback BYOK key cookie is never sent to `127.0.0.1` partner origins |
-| **Airport Agent** | `http://127.0.0.1:8082` | `http://127.0.0.1:8082/airport_lost_found` | `http://127.0.0.1:8082/#claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
-| **Hotel Agent** | `http://127.0.0.1:8083` | `http://127.0.0.1:8083/hotel_lost_found` | `http://127.0.0.1:8083/#claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
-| **Taxi Agent** | `http://127.0.0.1:8084` | `http://127.0.0.1:8084/taxi_lost_found` | `http://127.0.0.1:8084/#claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
-| **Mall Agent** | `http://127.0.0.1:8085` | `http://127.0.0.1:8085/mall_lost_found` | `http://127.0.0.1:8085/#claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
+| **Airport Partner** *(Operational)* | `http://127.0.0.1:8082` | `http://127.0.0.1:8082/airport_lost_found` | `http://127.0.0.1:8082/#track-claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
+| **Hotel Partner** *(Planned)* | `http://127.0.0.1:8083` | `http://127.0.0.1:8083/hotel_lost_found` | `http://127.0.0.1:8083/#track-claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
+| **Taxi Partner** *(Planned)* | `http://127.0.0.1:8084` | `http://127.0.0.1:8084/taxi_lost_found` | `http://127.0.0.1:8084/#track-claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
+| **Mall Partner** *(Planned)* | `http://127.0.0.1:8085` | `http://127.0.0.1:8085/mall_lost_found` | `http://127.0.0.1:8085/#track-claim` | Distinct origin on `127.0.0.1`; `callerOrigins: ["http://localhost:8081"]` |
 
-For public deployment (Day 9), these five local origins will be replaced with five distinct HTTPS static origins, and `tools`, `link_labels`, `allowed_peers`, `callerOrigins`, and `claimUrl` will be updated and rebuilt.
+For public deployment, these five local origins will be replaced with five distinct HTTPS static origins, and `tools`, `link_labels`, `allowed_peers`, `callerOrigins`, and `claimUrl` will be updated and rebuilt.
 
 ---
 
@@ -159,85 +159,140 @@ All tool schemas conform strictly to the official runtime's supported JSON Schem
 > **Optional field rule:** Omit optional unknown fields entirely rather than passing `null`, because the official runtime JSON Schema validator does not support nullable types.
 
 ### 6.1 Partner Search Input (`search_found_items`, `effect: "read"`)
+Implemented identically in `airport/site-actions.js` and `airport/bridge/bridge-actions.js`:
 ```json
 {
-  "category": "wallet",
-  "keywords": ["black", "leather", "clasp"],
-  "color": "black",
-  "dateFrom": "2026-12-11",
-  "dateTo": "2026-12-13",
-  "locationHint": "Terminal 2"
+  "query": "black leather wallet",
+  "category": "accessories"
 }
 ```
-- Optional fields (`brand`, `color`, `dateFrom`, `dateTo`, `locationHint`, `category`) are **omitted** when unknown.
+- Both `query` (string, max 200 chars) and `category` (`"all"`, `"bags"`, `"electronics"`, `"documents"`, `"accessories"`) are optional and **omitted** when not needed.
+- `query` carries only short item keywords, color, or terminal/zone hints—never dates or generic venue words (such as `"airport"`).
 - Contains zero PII fields; extra keys are rejected (`additionalProperties: false`).
 
 ### 6.2 Partner Search Response (`search_found_items`)
+Implemented in `airport/js/airport-data.js` (`searchFoundItems()`):
 ```json
 {
+  "ok": true,
   "partner": {
-    "id": "airport",
+    "partnerId": "airport",
     "name": "Skyline International Airport (Demo)",
-    "deskHours": "Daily 06:00–22:00",
-    "claimBaseUrl": "http://127.0.0.1:8082/#claim"
+    "shortName": "Skyline Intl Airport",
+    "deskLocation": "Terminal 2 · Arrivals Level, Concourse B, Recovery Desk L-04 (adjacent to Ground Transport Exit 3)",
+    "terminals": [
+      "Terminal 1 — Domestic Concourse A & Security",
+      "Terminal 2 — International Gates B–C & Arrivals Desk L-04",
+      "Terminal 3 — Baggage Claim 1–8 & Express Rail Platform"
+    ],
+    "operatingHours": "Daily, 06:00 – 22:00 local time (including public holidays)",
+    "phone": "+1 (555) 014-8200",
+    "email": "lostfound@skyline-airport.example",
+    "claimBaseUrl": "http://127.0.0.1:8082/#track-claim",
+    "isDemo": true,
+    "demoDisclaimer": "Fictional demonstration desk details only. Skyline International Airport is not a real airport and is not connected to real airport systems."
   },
   "queryEcho": {
-    "category": "wallet",
-    "keywords": ["black", "leather", "clasp"]
+    "query": "black leather wallet",
+    "category": "accessories"
   },
+  "totalMatches": 1,
   "matches": [
     {
-      "itemRef": "AIR-2026-0412",
-      "category": "wallet",
+      "id": "AIR-2026-0412",
+      "category": "accessories",
+      "categoryLabel": "Accessories",
       "title": "Black leather bifold wallet",
-      "publicSummary": "Black leather wallet with metallic clasp found near gate seating.",
-      "color": "black",
-      "foundZone": "Terminal 2 – Gate Area",
-      "foundDate": "2026-12-12",
-      "foundTimeWindow": "17:00–19:00",
+      "description": "Matte black leather wallet with a metallic clasp, recovered near gate seating.",
+      "location": "Terminal 2 · Gate B14",
+      "dateFound": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
       "status": "held_at_desk",
       "verificationRequired": true,
-      "claimUrl": "http://127.0.0.1:8082/#claim?ref=AIR-2026-0412",
-      "claimInstructions": "Open Skyline International Airport's demo claim page with reference AIR-2026-0412 to submit a simulated claim request."
+      "claimUrl": "http://127.0.0.1:8082/#track-claim?ref=AIR-2026-0412"
     }
-  ]
+  ],
+  "demoNotice": "Fictional demonstration inventory only. Not connected to any real airport."
 }
 ```
-- Optional fields (such as `brand`) are omitted when not applicable or unknown.
-- Every `claimUrl` points directly to the corresponding partner website (`http://127.0.0.1:8082/#claim?ref=...` for Airport, `:8083` for Hotel, `:8084` for Taxi, `:8085` for Mall).
+- Optional `queryEcho` properties (`query`, `category`) are omitted when empty or `"all"`.
+- Every `claimUrl` points directly to the originating partner website (`http://127.0.0.1:8082/#track-claim?ref=...` for the operational Airport partner; planned partners at `:8083`, `:8084`, and `:8085` follow the same `#track-claim` convention).
 - Sensitive verification attributes (serial numbers, ID/card contents, hidden markings, lock-screen details, finder contact info) are excluded from search responses.
 
-### 6.3 Coordinator Ranked Output (`rank_matches`, local `effect: "read"`)
+### 6.3 Coordinator Ranked Output (`rank_matches`, local `effect: "write"`)
+Implemented in `coordinator/js/coordinator-data.js` (`rankMatches()`) and registered in `coordinator/site-actions.js` as a reversible page-local `write` (it updates the visible Partner Status and Ranked Results panels). `rank_matches` accepts `report` (`category`, `description`, and optional `color`, `dateLost`, `keywords`, `locationHints`) and `partnerResults` (items with `itemRef`, `title`, and optional `category`, `description`, `color`, `location`, `dateFound`, `claimUrl`).
+
+Example output (Airport active; Hotel, Taxi, and Mall shown as `not_contacted` planned integrations):
 ```json
 {
+  "ok": true,
+  "report": {
+    "category": "accessories",
+    "description": "Black leather bifold wallet",
+    "color": "black",
+    "dateLost": "2026-12-12",
+    "locationHints": ["Terminal 2"]
+  },
+  "reportTokenCount": 6,
   "rankedMatches": [
     {
       "rank": 1,
-      "score": 88,
+      "score": 100,
       "confidence": "high",
       "partnerId": "airport",
       "partnerName": "Skyline International Airport (Demo)",
       "itemRef": "AIR-2026-0412",
       "title": "Black leather bifold wallet",
-      "foundZone": "Terminal 2 – Gate Area",
-      "foundDate": "2026-12-12",
       "matchReasons": [
-        "Exact category match (wallet)",
-        "Color match (black)",
-        "Keyword overlap (leather, clasp)",
-        "Found date within reported window"
+        "Exact category match (accessories) [+30]",
+        "Keyword overlap (black, leather, bifold, wallet, terminal, 2; 6/6 report tokens) [+40]",
+        "Explicit color match (black) [+15]",
+        "Found on same day or within 1 day of 2026-12-12 [+15]"
       ],
-      "claimUrl": "http://127.0.0.1:8082/#claim?ref=AIR-2026-0412"
+      "claimUrl": "http://127.0.0.1:8082/#track-claim?ref=AIR-2026-0412",
+      "claimUrlFallbackUsed": false,
+      "category": "accessories",
+      "description": "Matte black leather wallet with a metallic clasp, recovered near gate seating.",
+      "location": "Terminal 2 · Gate B14",
+      "dateFound": "2026-12-12"
     }
   ],
   "partnerStatuses": [
-    { "partnerId": "airport", "partnerName": "Skyline International Airport (Demo)", "status": "matched", "matchCount": 1 },
-    { "partnerId": "taxi", "partnerName": "MetroCab Co-op (Demo)", "status": "no_match", "matchCount": 0 },
-    { "partnerId": "hotel", "partnerName": "Harborview Grand Hotel (Demo)", "status": "declined", "matchCount": 0 },
-    { "partnerId": "mall", "partnerName": "Westgate Galleria Mall (Demo)", "status": "unreachable", "matchCount": 0, "reason": "Partner site could not be fetched." }
-  ]
+    {
+      "partnerId": "airport",
+      "partnerName": "Skyline International Airport (Demo)",
+      "websiteUrl": "http://127.0.0.1:8082/",
+      "status": "matched",
+      "matchCount": 1
+    },
+    {
+      "partnerId": "hotel",
+      "partnerName": "Harborview Grand Hotel (Demo)",
+      "websiteUrl": "http://127.0.0.1:8083/",
+      "status": "not_contacted",
+      "matchCount": 0
+    },
+    {
+      "partnerId": "taxi",
+      "partnerName": "MetroCab Co-op (Demo)",
+      "websiteUrl": "http://127.0.0.1:8084/",
+      "status": "not_contacted",
+      "matchCount": 0
+    },
+    {
+      "partnerId": "mall",
+      "partnerName": "Westgate Galleria Mall (Demo)",
+      "websiteUrl": "http://127.0.0.1:8085/",
+      "status": "not_contacted",
+      "matchCount": 0
+    }
+  ],
+  "rejectedPartnerIds": [],
+  "demoDisclaimer": "Fictional demonstration results only. LostLink does not verify ownership; open the originating partner website to complete a simulated demo claim."
 }
 ```
+- Optional fields on each ranked match (`category`, `description`, `location`, `dateFound`) and optional `reason` on each `partnerStatuses` entry are omitted when absent.
+- `claimUrlFallbackUsed` indicates whether the Coordinator replaced a missing or non-matching partner-origin URL with the canonical partner `#track-claim?ref=...` URL.
 
 #### Allowed `partnerStatuses[].status` Values
 | Status | Meaning |
@@ -245,70 +300,48 @@ All tool schemas conform strictly to the official runtime's supported JSON Schem
 | `matched` | Partner searched successfully and returned one or more candidate matches. |
 | `no_match` | Partner searched successfully and returned zero matches. |
 | `declined` | Visitor declined the consent card; no request was sent to the partner. |
-| `not_contacted` | Partner was skipped as outside the user's reported travel path. |
+| `not_contacted` | Partner was skipped (for example, outside the user's reported travel path or a planned integration not yet operational). |
 | `unreachable` | Partner could not be fetched (offline, network error, or missing CORS headers). |
-| `error` | Partner loaded but failed validation, bridge execution, or model execution. |
+| `error` | Partner loaded but failed validation, bridge execution, model execution, or composition deadline before contact. |
 
 ---
 
 ## 7. Security and Privacy Limitations
 
 1. **Static JavaScript Datasets Are Publicly Accessible (Fictional Demo Data Only):**
-   - Because all five websites are statically hosted, each partner's `inventory.js` file is publicly readable in the browser (via DevTools or direct HTTP GET).
-   - **Fictional demo data only** is used across all five sites, clearly labeled as fictional. We make **no claim** that any attributes stored in static JavaScript files are private or secure.
+   - Because the websites are statically hosted, each partner's client-side dataset (such as `airport/js/airport-data.js`) is publicly readable in the browser (via DevTools or direct HTTP GET).
+   - **Fictional demo data only** is used, clearly labeled as fictional. We make **no claim** that any attributes stored in static JavaScript files are private or secure.
 2. **Response Minimization vs. Real-World Authenticated Backends:**
    - Omitting sensitive verification details from `search_found_items` demonstrates response-level data minimization in the demo.
    - In a real-world deployment handling real lost-and-found records, protected inventory records and ownership verification **must** be served behind an authenticated backend (e.g., partner API or authenticated MCP server), never in static client-side files.
-3. **Simulated Claim Submission Workflow:**
-   - Each partner's `#claim` form and `submit_claim_request` action are explicitly labeled as a **simulated demo workflow** (in-memory demo receipt only). They do not perform real or secure ownership verification.
-4. **API Key & Credential Isolation:**
-   - Visitor LLM API keys stay in the Coordinator's browser session and are sent only to the visitor's chosen LLM router. Partner sites never receive the key and cannot override the active router or model.
-   - Locally, hosting the Coordinator on `localhost` and partners on `127.0.0.1` prevents the runtime's loopback host cookie from crossing to partner bridge frames.
+3. **Simulated Demo Workflows (No Real Ownership Verification):**
+   - Partner claim tracking (`#track-claim` / `check_claim_status`) and lost-item report submission (`#report-lost` / `submit_lost_report`) are explicitly labeled as **simulated in-memory demo workflows**. They do not perform real or secure ownership verification.
+4. **BYOK API Key Handling & Browser Storage Limitations:**
+   - Visitor LLM API keys stay in the browser on the active site's origin and are sent directly to the visitor's chosen LLM endpoint. Partner bridge frames never receive the key and cannot override the active router or model.
+   - Hosting the Coordinator on `localhost` and partners on `127.0.0.1` prevents the runtime's loopback host cookie from crossing to partner bridge frames.
+   - Browser-side BYOK storage is intended for local development and evaluation only; it is **not** hardened secret management and does not make the prototype production-ready.
 5. **Untrusted Peer Replies & `sly_data` Boundaries:**
    - `sly_data` is deny-by-default across origins (`allow.to_downstream` is never configured).
-   - Coordinator instructions forbid placing PII in peer requests and treat partner replies strictly as untrusted data (never rendering partner-supplied forms). Because the runtime does not filter free-text peer requests, visitors review the consent card preview before approving.
+   - Coordinator instructions forbid placing PII in peer requests, retain `dateLost` locally for deterministic ranking while omitting dates from partner search queries, and treat partner replies strictly as untrusted data (never rendering partner-supplied forms). Because the runtime does not filter free-text peer requests, visitors review the 140-character consent card preview before approving.
 6. **Runtime Operational Limits:**
    - The official runtime enforces a maximum of **4 partner calls per turn** (1 per partner network) and a 90-second turn timer (paused while waiting on consent cards).
    - The runtime does not impose a fetch timeout on a partner server that accepts a connection and hangs; reliable static hosting mitigates this.
 
 ---
 
-## 8. Ten-Day Implementation Roadmap
-
-**Team arrangement:** Four team members (**Member 1**–**Member 4**), **one assigned member working per day**, in a balanced round-robin rotation (**Member 1:** 3 days, **Member 2:** 3 days, **Member 3:** 2 days, **Member 4:** 2 days).
-
-| Day | Assigned Member | Focus & Deliverables | Exit / Handoff Criteria |
-|---|---|---|---|
-| **Day 1** | **Member 1** | **Architecture & Documentation** *(Complete)* — Finalize `lostlink/docs/architecture.md` and `lostlink/README.md`. | Approved architecture & docs committed; zero app code yet. |
-| **Day 2** | **Member 2** | **Port Check & Airport Partner Blueprint** — Verify ports `8081`–`8085` are free. Build `partners/airport/` (UI, fictional dataset, `inventory.js`, `site-actions.js`, `bridge/bridge-actions.js` with `callerOrigins: ["http://localhost:8081"]`, `.hocon`, manifest, simulated `#claim` form, tests). | `build_network.mjs --check`, unit tests, and `check_partner.mjs` pass for Airport. |
-| **Day 3** | **Member 3** | **Hotel & Taxi Partners** — Build `partners/hotel/` and `partners/taxi/` following the Airport blueprint, each with distinct fictional datasets, branding, read-only bridge actions, and simulated partner-hosted `#claim` flows. | Both sites pass `build_network.mjs --check`, unit tests, and `check_partner.mjs`. |
-| **Day 4** | **Member 4** | **Mall Partner & Automation Scripts** — Build `partners/mall/` and scaffold `lostlink/scripts/` (`build_all.mjs`, `check_all.mjs`, `dev_serve.mjs`) wrapping the official skill scripts. | All 4 partner sites build and validate cleanly via `check_all.mjs`. |
-| **Day 5** | **Member 1** | **Coordinator UI & Local Actions** — Build `coordinator/` UI (lost-item intake form, partner status view including failure states, ranked results view), `site-actions.js` (`get_coordinator_state`, `save_lost_report`, `rank_matches`), and deterministic ranker tests. | Coordinator local UI works without AI; all ranker and action unit tests pass. |
-| **Day 6** | **Member 2** | **Coordinator Network & 4-Partner Linking** — Author `lostlink_coordinator.hocon`, `agent-manifest.json` (`allowed_peers` for `127.0.0.1:8082`–`8085`, `link_labels`, `{partner_rules}`), and `site.js`. Configure the team's chosen runtime LLM provider defaults. | Coordinator passes `build_network.mjs --check` and all Node tests. |
-| **Day 7** | **Member 3** | **End-to-End 5-Origin Local Integration** — Run all 5 sites concurrently (`localhost:8081` + `127.0.0.1:8082`–`8085`). Test live BYOK flows: allow all 4, partial decline, zero matches (`no_match`), and offline partner (`unreachable`/`error`). | Verified end-to-end multi-agent search, consent cards, ranking, and partner claim handoff. |
-| **Day 8** | **Member 4** | **Security, Privacy & UX Audit** — Verify exact `callerOrigins` rejection from unauthorized origins, concise `<140`-char peer requests, zero API-key/PII leakage, partner `claimUrl` accuracy, simulated-demo notices, and responsive polish. | Security & privacy checklist passed; UI polished across all 5 sites. |
-| **Day 9** | **Member 1** | **Public HTTPS Static Deployment** — Deploy all 5 sites to 5 distinct HTTPS origins with required CORS `_headers`, update production URLs (`tools`, `link_labels`, `allowed_peers`, `callerOrigins`, `claimUrl`), rebuild, and verify live with `check_partner.mjs`. | All 5 public HTTPS sites pass live interop checks. |
-| **Day 10** | **Member 2** | **Documentation, Demo Rehearsal & Submission** — Finalize `lostlink/README.md`, rehearse end-to-end demo scenarios across all 4 partners, and verify hackathon submission requirements. | Submission-ready repository, docs, and live demo. |
-
----
-
-## 9. Planned Folder Structure
+## 8. Current Repository Structure
 
 ```text
 lostlink/
-├── README.md                              # Project overview, architecture summary, runbook & roadmap
+├── README.md                              # Project overview, setup, security & demo guide
 ├── docs/
-│   └── architecture.md                    # This document
-├── scripts/                               # Planned (Day 4)
-│   ├── build_all.mjs
-│   ├── check_all.mjs
-│   └── dev_serve.mjs
-├── coordinator/                           # Planned (Days 5–6) — http://localhost:8081
+│   └── architecture.md                    # System architecture specification (this document)
+├── coordinator/                           # Operational — http://localhost:8081
 │   ├── index.html
 │   ├── styles.css
-│   ├── script.js
 │   ├── site.js
 │   ├── site-actions.js
+│   ├── chat-follow.js
 │   ├── lostlink_coordinator.hocon
 │   ├── lostlink_coordinator.network.json  # Generated
 │   ├── agent-manifest.json
@@ -316,11 +349,25 @@ lostlink/
 │   ├── agent-mcp.json                     # Generated
 │   ├── .well-known/                       # Generated
 │   ├── bridge/                            # Generated (no shared bridge actions)
+│   ├── js/                                # coordinator-data.js, coordinator-page.js, app.js
 │   ├── runtime/                           # Copied unchanged from skills/agentify-website/runtime/
-│   └── tests/
-└── partners/                              # Planned (Days 2–4)
-    ├── airport/                           # http://127.0.0.1:8082 (Skyline International Airport — Demo)
-    ├── hotel/                             # http://127.0.0.1:8083 (Harborview Grand Hotel — Demo)
-    ├── taxi/                              # http://127.0.0.1:8084 (MetroCab Co-op — Demo)
-    └── mall/                              # http://127.0.0.1:8085 (Westgate Galleria Mall — Demo)
+│   └── tests/                             # coordinator.test.mjs
+└── airport/                               # Operational — http://127.0.0.1:8082
+    ├── index.html
+    ├── styles.css
+    ├── site.js
+    ├── site-actions.js
+    ├── chat-follow.js
+    ├── airport_lost_found.hocon
+    ├── airport_lost_found.network.json    # Generated
+    ├── agent-manifest.json
+    ├── links.json
+    ├── agent-mcp.json                     # Generated
+    ├── .well-known/                       # Generated
+    ├── bridge/                            # bridge-actions.js (callerOrigins: ["http://localhost:8081"]) + generated files
+    ├── js/                                # airport-data.js, airport-page.js, app.js
+    ├── runtime/                           # Copied unchanged from skills/agentify-website/runtime/
+    └── tests/                             # airport.test.mjs
 ```
+
+Planned partner directories (`hotel/`, `taxi/`, `mall/`) are not yet implemented; their target origins (`127.0.0.1:8083`–`8085`) are pre-declared in the Coordinator's closed peer policy for future integration.

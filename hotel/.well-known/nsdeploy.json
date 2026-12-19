@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hotel_lost_found",
+      "front_man": "hotel_lost_found_agent",
+      "aliases": [
+        "hotel_lost_found",
+        "hotel_lost_found_agent"
+      ],
+      "url": "hotel_lost_found"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

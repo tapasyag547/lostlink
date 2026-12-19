@@ -1,69 +1,254 @@
-# LostLink – Lost anywhere. Found everywhere.
+# LostLink — Lost anywhere. Found everywhere.
 
-**LostLink** is an AI-powered, decentralized multi-agent lost-and-found discovery platform built for the **Open Agentic Web Challenge** using the Worldwide Agentic Web MVP Profile 0.3 specification.
+![Architecture](https://img.shields.io/badge/Spec-Open%20Agentic%20Web%20MVP%200.3-0e172a)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-1f6b66)
+![Tests](https://img.shields.io/badge/Automated%20Tests-23%20passing-1f6b66)
+![Status](https://img.shields.io/badge/Demo-Static%20Prototype-92400e)
 
-> **Demo Notice:** All partner organizations, inventories, and claim workflows in LostLink are **fictional demonstrations** hosted as static websites. LostLink does not connect to real-world airports, hotels, taxi services, or shopping malls, and its static partner claim forms are **simulated demo workflows** (not real or secure ownership verification).
+**LostLink** is a decentralized, multi-agent lost-and-found discovery platform built on the **Open Agentic Web (MVP Profile 0.3)** specification.
 
----
-
-## Problem & Objective
-
-When a traveler loses an item during a trip, they typically have to search and file separate reports across an airport, taxi company, hotel, and shopping mall.
-
-With **LostLink**, a user reports a lost item once. The **LostLink Coordinator** discovers and communicates with independently operated partner agentic websites—obtaining explicit user consent before contacting each partner—collects potential matches, ranks them deterministically, and links the user directly to the respective partner's website for claim submission.
+> **Demo & Simulation Notice:** LostLink is a **non-production static demonstration** using fictional organizations and static client-side data. **Skyline International Airport (Demo)** is currently the only operational partner website; **Hotel, Taxi, and Mall** are planned future integrations and are not yet implemented. LostLink does **not** verify ownership or submit claims—claim workflows are simulated and remain on the originating partner's website.
 
 ---
 
-## Architecture Summary
+## 1. Overview & Problem Statement
 
-LostLink consists of **five independent, static Open Agentic Websites**, each with a **single front agent** running in the visitor's browser:
+When someone misplaces an item during travel, they typically have to search unrelated websites and submit repeated reports across airports, hotels, taxi companies, and shopping malls.
 
-| Website | Fictional Demo Organization | Planned Local Origin | Role |
-|---|---|---|---|
-| **LostLink Coordinator** | LostLink | `http://localhost:8081` | Lost-item intake, consent-gated partner coordination, deterministic ranking (`rank_matches`), and partner claim handoff |
-| **Airport Agent** | Skyline International Airport (Demo) | `http://127.0.0.1:8082` | Independent airport lost-and-found website with read-only bridge search & simulated local `#claim` page |
-| **Hotel Agent** | Harborview Grand Hotel (Demo) | `http://127.0.0.1:8083` | Independent hotel lost-and-found website with read-only bridge search & simulated local `#claim` page |
-| **Taxi Agent** | MetroCab Co-op (Demo) | `http://127.0.0.1:8084` | Independent taxi lost-and-found website with read-only bridge search & simulated local `#claim` page |
-| **Mall Agent** | Westgate Galleria Mall (Demo) | `http://127.0.0.1:8085` | Independent mall lost-and-found website with read-only bridge search & simulated local `#claim` page |
-
-### Key Principles & Boundaries
-- **Decentralized by design:** No centralized agent directory or shared backend database. Each partner publishes its own `agent-manifest.json`, `.network.json`, and read-only `bridge/bridge-actions.js`.
-- **Consent before contact:** Before contacting any partner origin, the browser runtime displays a consent card previewing the partner label, host, and the first 140 characters of the peer request. Peer requests are kept concise and PII-free.
-- **Exact origin permissions:** Each partner's read-only bridge action restricts `callerOrigins` to the exact LostLink Coordinator origin (no `"*"` wildcard).
-- **BYOK & key isolation:** The visitor's LLM API key stays in the Coordinator's browser session and is sent only to the visitor's chosen LLM router—never to partner sites. Runtime LLM provider selection is deferred until runtime configuration.
-- **Transparent status reporting:** Partner outcomes distinguish `matched`, `no_match`, `declined`, `not_contacted`, `unreachable`, and `error`.
-- **Static demo limitations:** Static JavaScript datasets are publicly readable in the browser. Sensitive verification fields are omitted from search responses to model good data minimization, while real-world deployments require an authenticated backend for protected records and ownership verification.
-
-For full technical details, shared JSON contracts, and security boundaries, see [docs/architecture.md](docs/architecture.md).
+**LostLink** consolidates discovery into a single entry point. A user describes a lost item once, and the **LostLink Coordinator** requests explicit user consent before contacting independent partner agentic websites. Partners return redacted public item summaries over read-only bridges, the Coordinator ranks candidates deterministically in JavaScript, and every match links directly to the originating partner's claim desk.
 
 ---
 
-## Planned Development Stages (10-Day Roadmap)
+## 2. Key Features
 
-Four team members rotate on a **one-member-per-day** schedule:
-
-| Day | Assigned Member | Planned Stage |
-|---|---|---|
-| **Day 1** | Member 1 | Finalize approved architecture ([docs/architecture.md](docs/architecture.md)) and project README *(Complete)* |
-| **Day 2** | Member 2 | Verify local ports `8081`–`8085`; build and validate the **Airport** partner blueprint |
-| **Day 3** | Member 3 | Build and validate the **Hotel** and **Taxi** partner websites |
-| **Day 4** | Member 4 | Build and validate the **Mall** partner website and helper build/check scripts |
-| **Day 5** | Member 1 | Build the **LostLink Coordinator** UI, local actions, and deterministic match ranker |
-| **Day 6** | Member 2 | Author Coordinator HOCON/manifest linking all 4 partners and configure runtime LLM defaults |
-| **Day 7** | Member 3 | End-to-end 5-origin local integration testing (Allow/Decline, zero-match, and failure states) |
-| **Day 8** | Member 4 | Security, privacy, origin-restriction, and UX audit across all 5 websites |
-| **Day 9** | Member 1 | Deploy all 5 websites to 5 distinct public HTTPS origins with CORS headers and verify live |
-| **Day 10** | Member 2 | Finalize documentation, rehearse demo scenarios, and prepare hackathon submission |
+- **Single Lost-Item Intake:** Submit general, non-identifying item traits once via the Coordinator form (`#report`) or AI Assistant, with input validation and a live browser-tab summary.
+- **Consent-Gated Cross-Origin Discovery:** Every partner query requires explicit user approval on a browser consent card before any cross-origin network request is sent.
+- **Independent Read-Only Partner Search:** Partner websites own their own data and expose only read-only search capabilities to the Coordinator's exact origin.
+- **Deterministic Match Ranking (`0–100`):** Pure JavaScript scoring (`rankMatches` in `coordinator/js/coordinator-data.js`) combines Category (`+30`), Keyword overlap (up to `+40`), Colour (`+15`), and Date proximity (up to `+15`), with deterministic tie-breaking and origin-verified claim URLs. Match scores are never generated by an LLM.
+- **Explicit Partner Status Tracking:** Distinguishes `matched`, `no_match`, `declined`, `not_contacted`, `unreachable`, and `error`.
+- **Flexible Bring-Your-Own-Key (BYOK) AI Providers:** Works directly in the browser with Google AI Studio (default), Cohere (OpenAI Compatibility API), OpenRouter, and Groq.
 
 ---
 
-## Current Repository Layout (Day 1)
+## 3. System Architecture
+
+LostLink uses a **decentralized, static-website architecture** with one front agent per website and no centralized directory or shared backend database.
+
+```text
+Visitor Browser (BYOK LLM Provider)
+  └── LostLink Coordinator (http://localhost:8081)
+        ├── Local actions: get_coordinator_state, save_lost_report, rank_matches
+        └── [Consent Card] ──► Skyline International Airport (http://127.0.0.1:8082) [Operational]
+                                 └── Read-only iframe bridge (callerOrigins: ["http://localhost:8081"])
+                                       └── get_desk_info, search_found_items
+        └── Planned partners (not yet implemented): Hotel (:8083), Taxi (:8084), Mall (:8085)
+```
+
+| Component | Organization (Demo) | Local Origin | Status | Role |
+|---|---|---|---|---|
+| **LostLink Coordinator** | LostLink | `http://localhost:8081` | **Operational** | Lost-item intake, consent-gated partner coordination, deterministic ranking (`rank_matches`), and partner claim handoff |
+| **Airport Partner** | Skyline International Airport (Demo) | `http://127.0.0.1:8082` | **Operational** | Independent lost-and-found website with read-only bridge search (`get_desk_info`, `search_found_items`) and local simulated report/claim desk |
+| **Hotel Partner** | Harborview Grand Hotel (Demo) | `http://127.0.0.1:8083` | **Planned** | Registered in Coordinator's closed peer policy; not yet implemented |
+| **Taxi Partner** | MetroCab Co-op (Demo) | `http://127.0.0.1:8084` | **Planned** | Registered in Coordinator's closed peer policy; not yet implemented |
+| **Mall Partner** | Westgate Galleria Mall (Demo) | `http://127.0.0.1:8085` | **Planned** | Registered in Coordinator's closed peer policy; not yet implemented |
+
+### Cross-Origin Communication Flow
+
+1. The Coordinator agent invokes the Airport partner network (`http://127.0.0.1:8082/airport_lost_found`) with a concise, PII-free query (`"Search found items: ..."` under 140 characters).
+2. Before contacting `127.0.0.1:8082`, the official browser runtime displays a **consent card** showing the partner label, host, and first 140 characters of the request.
+3. Clicking **Decline** cancels the call with zero network requests and records Airport as `declined`.
+4. Clicking **Allow** runs **fetch-and-run-locally**: the runtime fetches Airport's `agent-manifest.json` and `airport_lost_found.network.json`, opens a hidden sandboxed iframe to `bridge/action-bridge.html`, and communicates over a `MessageChannel`.
+5. Airport's `bridge/bridge-actions.js` verifies the exact caller origin (`http://localhost:8081`), runs `searchFoundItems()`, and returns redacted public summaries.
+6. Coordinator passes partner outcomes into `website_rank_matches` to compute deterministic scores, validate claim URLs against Airport's origin, and update `#partner-status-grid` and `#ranked-results-list`.
+
+For detailed schemas and protocol contracts, see [docs/architecture.md](docs/architecture.md).
+
+---
+
+## 4. Coordinator & Airport Partner
+
+### LostLink Coordinator (`coordinator/`)
+- Provides the lost-item intake form (`#report`), live saved-report summary, Connected Discovery Network view (`#partners`), ranked match cards (`#results`), and embedded AI Assistant (`#assistant`).
+- Registers three local-only website actions (`site-actions.js`): `get_coordinator_state` (`read`), `save_lost_report` (`write`), and `rank_matches` (`write`, updating visible page panels).
+- Shares no bridge actions with external origins.
+
+### Skyline International Airport Partner (`airport/`)
+- Standalone lost-and-found website featuring a 6-item fictional demo inventory (`js/airport-data.js`), keyword/category search, simulated local lost-item report submission (gated by a browser confirmation dialog), simulated claim status tracking (`#track-claim`), and demo desk details.
+- Registers four local actions (`get_desk_info`, `search_found_items`, `check_claim_status`, `submit_lost_report`) and exposes **only** two read-only actions (`get_desk_info`, `search_found_items`) via `bridge/bridge-actions.js`.
+
+---
+
+## 5. AI Integration & Provider Configuration
+
+> **No API key required to browse:** Both static websites—including Coordinator's intake form and Airport's inventory search, category filters, and simulated report/claim forms—work without an API key. A configured AI provider key is required only for the embedded AI Assistant and cross-origin agent coordination.
+
+Both Coordinator and Airport default to **Google AI Studio** (`https://generativelanguage.googleapis.com/v1beta/openai`, `gemini-3.8-flash`), with **OpenRouter** and **Groq** also supported in **AI model settings**.
+
+### Using Cohere (OpenAI Compatibility API)
+
+LostLink works with Cohere through the existing **AI model settings** panel with no code modifications:
+
+1. Open `http://localhost:8081/#assistant` and expand **AI model settings**.
+2. Paste your Cohere API key into the **API key** field (Advanced settings expands automatically).
+3. Under **Advanced settings (optional)**, set:
+   - **Setup name (optional):** `Cohere`
+   - **Model (optional):** `command-a-plus-05-2026`
+   - **Provider URL (optional):** `https://api.cohere.ai/compatibility/v1`
+4. Select **Save and start**.
+
+Coordinator automatically propagates the active router, key, and model to Airport during cross-origin searches. Never hardcode or commit API keys.
+
+---
+
+## 6. Consent, Privacy & Security Design
+
+- **Consent-gated partner communication:** Enforced by the official runtime (`runtime/runner.js`) before `resolveRemote()` executes; declining prevents all network contact with the partner origin.
+- **Closed peer policy & exact allowed origins:** `coordinator/agent-manifest.json` enforces `peer_policy.mode: "closed"` with exact `allowed_peers` (no `"*"` wildcards). `airport/bridge/bridge-actions.js` restricts `callerOrigins` strictly to `["http://localhost:8081"]`.
+- **Read-only partner bridge:** Airport never exposes `submit_lost_report`, `check_claim_status`, or any write/claim action across origins.
+- **Data minimization (local vs. partner-shared data):**
+  - **Shared with partners:** Concise, PII-free exterior item traits only (keywords, colour, category, optional terminal/zone). Dates and generic venue names are omitted from partner search queries so partners search cleanly on item traits.
+  - **Retained and processed locally:** The visitor's optional `dateLost` and `locationHints` remain in Coordinator's local tab memory and are used locally by `rankMatches()` for deterministic date-proximity (`+15` ≤1 day, `+8` ≤3 days, `+3` ≤7 days) and keyword scoring.
+  - **Never collected or transmitted:** Names, email addresses, phone numbers, passport numbers, payment card details, or serial numbers.
+- **BYOK API key handling & limitations:** API keys are kept in client-side browser storage (`localStorage` / `sessionStorage`, plus a loopback-only cookie on `localhost`/`127.0.0.1`) and sent directly to the visitor's chosen LLM provider—never to partner websites. **Browser storage is not hardened secret management** (any script on the Coordinator origin can read it); use personal test/free-tier keys with spending limits.
+- **Deterministic ranking & untrusted partner outputs:** Coordinator enforces `additionalProperties: false` to block LLM-supplied scores, validates partner IDs against its registry, replaces spoofed or off-origin `claimUrl` values with canonical partner URLs, and renders dynamic DOM nodes strictly via `createElement` and `textContent`.
+- **Simulated claims & static-data notice:** Static JavaScript datasets (`airport/js/airport-data.js`) are publicly readable in the browser. Partner claim workflows (`#track-claim`) are simulated in-memory demos and perform no real ownership verification. Production deployments require authenticated partner backends.
+
+---
+
+## 7. Technology Stack
+
+- **Frontend:** Semantic HTML5, CSS3 (Manrope + Inter on Coordinator; Instrument Serif + DM Sans + JetBrains Mono on Airport), vanilla ES Modules (no frontend frameworks or bundlers).
+- **Agent Runtime:** Official Worldwide Agentic Web browser runtime (`runtime/`), HOCON network definitions (`.hocon`), `agent-manifest.json`, and sandboxed `bridge/action-bridge.html`.
+- **Tooling & Testing:** Node.js 22+ (`node:test`, `node:assert/strict`), `build_network.mjs`, and `serve_site.mjs`.
+
+---
+
+## 8. Project Structure
 
 ```text
 lostlink/
 ├── README.md
-└── docs/
-    └── architecture.md
+├── docs/
+│   └── architecture.md
+├── coordinator/
+│   ├── index.html
+│   ├── styles.css
+│   ├── site.js
+│   ├── site-actions.js
+│   ├── chat-follow.js
+│   ├── lostlink_coordinator.hocon
+│   ├── lostlink_coordinator.network.json      # generated
+│   ├── agent-manifest.json
+│   ├── agent-mcp.json                         # generated
+│   ├── links.json
+│   ├── .well-known/                           # generated
+│   ├── bridge/                                # generated (shares no actions)
+│   ├── js/
+│   │   ├── app.js
+│   │   ├── coordinator-data.js                # partner registry, validation, rankMatches()
+│   │   └── coordinator-page.js                # DOM controller
+│   ├── runtime/                               # official runtime (unmodified)
+│   └── tests/
+│       └── coordinator.test.mjs               # 15 automated tests
+└── airport/
+    ├── index.html
+    ├── styles.css
+    ├── site.js
+    ├── site-actions.js
+    ├── chat-follow.js
+    ├── airport_lost_found.hocon
+    ├── airport_lost_found.network.json        # generated
+    ├── agent-manifest.json
+    ├── agent-mcp.json                         # generated
+    ├── links.json
+    ├── .well-known/                           # generated
+    ├── bridge/
+    │   ├── action-bridge.html                 # generated
+    │   ├── agent-manifest.json                # generated
+    │   └── bridge-actions.js                  # read-only bridge (exact callerOrigins)
+    ├── js/
+    │   ├── app.js
+    │   ├── airport-data.js                    # 6 demo items, searchFoundItems(), getDeskInfo()
+    │   └── airport-page.js                    # DOM controller & simulated local claims
+    ├── runtime/                               # official runtime (unmodified)
+    └── tests/
+        └── airport.test.mjs                   # 8 automated tests (incl. 27 search cases)
 ```
 
-Application websites (`coordinator/`, `partners/*`) and helper scripts (`scripts/`) will be created starting on Day 2 after review.
+---
+
+## 9. Prerequisites & Installation
+
+- **Node.js 22 or newer** (required by the official build/serve scripts and quoted glob `node --test` runner)
+- A modern browser (Chrome, Edge, Firefox, or Safari)
+- *(Optional, for AI Assistant functionality only)* An API key from **Google AI Studio**, **Cohere**, **OpenRouter**, or **Groq**
+
+No `npm install` or frontend build step is required; both sites run as static ES module bundles.
+
+---
+
+## 10. Local Setup & Execution
+
+Run all commands from the parent Worldwide Agentic Web repository root:
+
+### Start Both Websites (Two Terminals)
+
+```powershell
+# Terminal 1 — LostLink Coordinator (http://localhost:8081/)
+node skills/agentify-website/scripts/serve_site.mjs lostlink/coordinator --port 8081
+
+# Terminal 2 — Skyline International Airport Demo (http://127.0.0.1:8082/)
+node skills/agentify-website/scripts/serve_site.mjs lostlink/airport --port 8082
+```
+
+Open **`http://localhost:8081/`** in your browser (and optionally **`http://127.0.0.1:8082/`** to view the Airport site directly).
+
+### Run Automated Tests (23 Tests)
+
+```powershell
+node --test "lostlink/coordinator/tests/*.test.mjs"
+node --test "lostlink/airport/tests/*.test.mjs"
+```
+
+### Verify Generated Network Artifacts
+
+```powershell
+node skills/agentify-website/scripts/build_network.mjs lostlink/coordinator/lostlink_coordinator.hocon --manifest lostlink/coordinator/agent-manifest.json --check
+node skills/agentify-website/scripts/build_network.mjs lostlink/airport/airport_lost_found.hocon --manifest lostlink/airport/agent-manifest.json --check
+```
+
+---
+
+## 11. Demo Workflow
+
+1. **Browse or configure AI:** Use the `#report` form or Airport inventory directly without a key, or add an AI provider key in **AI model settings** on `http://localhost:8081/#assistant`.
+2. **Submit a lost item:** Enter general item details in `#report` or describe the item in the AI Assistant chat.
+3. **Approve or decline consent:** Review the Airport consent card preview before deciding.
+4. **Inspect ranked matches:** View `0–100` deterministic scores, confidence tiers, item descriptions, match reasons, and live partner statuses in `#results` and `#partners`.
+5. **Open the partner claim desk:** Follow the verified Airport claim link (`http://127.0.0.1:8082/#track-claim?ref=...`) to test Airport's simulated claim tracking page.
+
+### Sample Queries
+
+- **Matching Airport demo items:**
+  - *"I lost a black leather bifold wallet near Terminal 2 on 2026-12-12. Please check the airport."* → matches `AIR-2026-0412`
+  - *"I misplaced charcoal wireless over-ear headphones at the airport on 2026-12-13."* → matches `AIR-2026-0418`
+  - *"Can you search the airport for an olive canvas backpack lost in Terminal 3?"* → matches `AIR-2026-0421`
+- **No-match query:** *"I lost a navy blue laptop backpack with a red keychain at the airport."* → returns `no_match` (0 candidates; no invented scores).
+- **Planned partner query:** *"Check the hotel and taxi partners for my umbrella."* → explains that Hotel, Taxi, and Mall are planned integrations not yet available.
+- **Consent decline:** Clicking **Decline** on the Airport consent card prevents contact and records Airport as `declined`.
+
+---
+
+## 12. Current Limitations & Future Enhancements
+
+### Current Limitations
+- **Not production-ready:** Static prototype with fictional data, browser-stored BYOK keys, and simulated claim handling.
+- **Single operational partner:** Only **Airport** (`127.0.0.1:8082`) is implemented; **Hotel**, **Taxi**, and **Mall** are planned integrations.
+- **In-memory tab state:** Saved Coordinator reports and simulated Airport reports/claims reset on page reload.
+- **90-second turn deadline:** The unmodified runtime enforces a 90-second composition deadline per turn; slow or rate-limited free-tier models may hit timeouts or provider rate limits.
+- **Local origins:** Current manifests target `localhost:8081` and `127.0.0.1:8082–8085`.
+
+### Future Enhancements
+- Implement standalone **Hotel** (`8083`), **Taxi** (`8084`), and **Mall** (`8085`) partner agentic websites with read-only bridges.
+- Deploy all websites to distinct public HTTPS origins with updated `allowed_peers` and `callerOrigins`.
+- Connect partner websites to authenticated backend inventory and ownership-verification services.

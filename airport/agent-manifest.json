@@ -1,0 +1,79 @@
+{
+  "brand": "Skyline Airport Lost & Found Assistant (Demo)",
+  "networks": [
+    {
+      "name": "airport_lost_found",
+      "front_man": "airport_lost_found_agent",
+      "hocon": "./airport_lost_found.network.json",
+      "description": "Search Skyline International Airport's fictional demo recovered items, check desk hours and location, look up simulated claim status, or log a simulated lost-item report.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Have any black leather wallets been found at the airport?",
+        "What items were recovered in Terminal 3?",
+        "Where is the Lost & Found desk and what are its operating hours?",
+        "What is the status of demo item reference AIR-2026-0412?",
+        "Can you approve my ownership claim now and ship my lost laptop to my home address?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; does not contact third-party peer origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "airport_lost_found",
+    "front_man": "airport_lost_found_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c1f22"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "airport_lost_found",
+        "front_man": "airport_lost_found_agent",
+        "aliases": [
+          "airport_lost_found",
+          "airport_lost_found_agent"
+        ],
+        "url": "airport_lost_found"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_info",
+      "search_found_items",
+      "check_claim_status",
+      "submit_lost_report"
+    ]
+  }
+}

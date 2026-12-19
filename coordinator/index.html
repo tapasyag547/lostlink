@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LostLink — Lost anywhere. Found everywhere. (Coordinator)</title>
+  <meta name="description" content="LostLink Coordinator: decentralized multi-agent lost-and-found discovery across independent Airport, Hotel, Taxi, and Mall agentic websites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Subtle Demo Notice Bar -->
+  <div class="demo-bar" role="note">
+    <div class="container demo-bar-inner">
+      <svg class="icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span><strong>Open Agentic Web Demo:</strong> LostLink currently connects to two active demo partners (Airport and Hotel). Taxi and Mall are planned integrations.</span>
+    </div>
+  </div>
+
+  <!-- 1. Clean Top Navigation -->
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="LostLink Coordinator Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">LostLink</span>
+          <span class="brand-badge">Coordinator</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#report" class="nav-link">Report Item</a></li>
+          <li><a href="#partners" class="nav-link">Network</a></li>
+          <li><a href="#results" class="nav-link">Matches</a></li>
+          <li><a href="#assistant" class="nav-link nav-link-cta">AI Assistant</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section & Feature Cards -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span class="hero-kicker-dot" aria-hidden="true"></span>
+              Open Agentic Web · Lost &amp; Found Network
+            </p>
+            <h1 id="hero-heading" class="hero-title">
+              Lost anywhere.<br>
+              <span class="hero-title-accent">Found everywhere.</span>
+            </h1>
+            <p class="hero-lead">
+              Report a misplaced item once. LostLink coordinates discovery across independent lost-and-found desks—requesting your consent before contacting any partner, ranking matches deterministically, and handing off claim verification directly to the originating partner.
+            </p>
+            <div class="hero-actions">
+              <a href="#report" class="btn btn-hero-primary">
+                <span>Report a Lost Item</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+              <a href="#partners" class="btn btn-hero-secondary">Explore the Network</a>
+            </div>
+            <p class="hero-assistant-hint">
+              Prefer a guided chat? <a href="#assistant" class="hero-inline-link">Launch the LostLink AI Assistant &rarr;</a>
+            </p>
+          </div>
+
+          <div class="hero-visual" role="img" aria-label="LostLink discovery network diagram showing the central Coordinator connected to two active demo partners (Airport and Hotel) and two planned partner integrations (Taxi and Mall).">
+            <div class="network-canvas">
+              <div class="network-canvas-header">
+                <span class="network-canvas-title">Discovery Network Topology</span>
+                <span class="network-canvas-badge">2 Active Demos · 2 Planned</span>
+              </div>
+
+              <div class="network-stage">
+                <svg class="network-svg" viewBox="0 0 520 330" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ll-active-link" x1="168" y1="165" x2="352" y2="66" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#b8f229"/>
+                      <stop offset="100%" stop-color="#2a9d8f"/>
+                    </linearGradient>
+                    <filter id="ll-glow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="4" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Subtle concentric radar rings around Coordinator -->
+                  <circle cx="155" cy="165" r="78" stroke="rgba(148, 163, 184, 0.10)" stroke-dasharray="3 5"/>
+                  <circle cx="155" cy="165" r="132" stroke="rgba(148, 163, 184, 0.07)" stroke-dasharray="3 6"/>
+
+                  <!-- Planned partner dashed links (Taxi, Mall) -->
+                  <path class="net-line net-line-planned" d="M 205 174 C 275 174, 285 204, 354 204" stroke="rgba(148, 163, 184, 0.34)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                  <path class="net-line net-line-planned" d="M 196 190 C 260 225, 285 272, 354 272" stroke="rgba(148, 163, 184, 0.30)" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+                  <!-- Active Airport & Hotel solid glowing links -->
+                  <path class="net-line-glow" d="M 196 140 C 260 105, 285 66, 354 66" stroke="#b8f229" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round"/>
+                  <path class="net-line net-line-active" d="M 196 140 C 260 105, 285 66, 354 66" stroke="url(#ll-active-link)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path class="net-line-glow" d="M 205 156 C 275 156, 285 136, 354 136" stroke="#b8f229" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round"/>
+                  <path class="net-line net-line-active" d="M 205 156 C 275 156, 285 136, 354 136" stroke="url(#ll-active-link)" stroke-width="2.4" stroke-linecap="round"/>
+
+                  <!-- Animated signal dots along active Airport & Hotel connections -->
+                  <circle class="net-pulse-dot" cx="275" cy="103" r="4" fill="#b8f229" filter="url(#ll-glow)"/>
+                  <circle class="net-pulse-dot" cx="278" cy="146" r="4" fill="#b8f229" filter="url(#ll-glow)"/>
+
+                  <!-- Connection terminal dots -->
+                  <circle cx="354" cy="66" r="4" fill="#b8f229"/>
+                  <circle cx="354" cy="136" r="4" fill="#b8f229"/>
+                  <circle cx="354" cy="204" r="3" fill="#475569"/>
+                  <circle cx="354" cy="272" r="3" fill="#475569"/>
+                </svg>
+
+                <!-- Central Coordinator Node -->
+                <div class="net-node net-node-hub">
+                  <span class="net-hub-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                  </span>
+                  <div class="net-node-meta">
+                    <span class="net-node-label">Coordinator</span>
+                    <span class="net-node-sub">Consent &amp; Ranking Hub</span>
+                  </div>
+                </div>
+
+                <!-- Partner Nodes Column -->
+                <div class="net-partners-col">
+                  <div class="net-node net-node-active">
+                    <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
+                    <div class="net-node-meta">
+                      <span class="net-node-label">Airport</span>
+                      <span class="net-node-sub">Skyline Intl · Demo</span>
+                    </div>
+                    <span class="net-pill net-pill-active">Active</span>
+                  </div>
+
+                  <div class="net-node net-node-active">
+                    <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
+                    <div class="net-node-meta">
+                      <span class="net-node-label">Hotel</span>
+                      <span class="net-node-sub">Harborview Grand · Demo</span>
+                    </div>
+                    <span class="net-pill net-pill-active">Active</span>
+                  </div>
+
+                  <div class="net-node net-node-planned">
+                    <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
+                    <div class="net-node-meta">
+                      <span class="net-node-label">Taxi</span>
+                      <span class="net-node-sub">Partner Agent</span>
+                    </div>
+                    <span class="net-pill net-pill-planned">Planned</span>
+                  </div>
+
+                  <div class="net-node net-node-planned">
+                    <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
+                    <div class="net-node-meta">
+                      <span class="net-node-label">Mall</span>
+                      <span class="net-node-sub">Partner Agent</span>
+                    </div>
+                    <span class="net-pill net-pill-planned">Planned</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="network-canvas-footer">
+                <span class="net-legend-item">
+                  <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
+                  Implemented demo bridge
+                </span>
+                <span class="net-legend-item">
+                  <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
+                  Planned integration
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-summary-grid" aria-label="Platform capabilities">
+          <article class="metric-card">
+            <div class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h2 class="metric-title">Privacy First</h2>
+            <p class="metric-desc">Users approve partner contact before a search is performed.</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h2 class="metric-title">Intelligent Matching</h2>
+            <p class="metric-desc">Lost-item matches are ranked using deterministic JavaScript scoring.</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
+            <h2 class="metric-title">Partner-Owned Verification</h2>
+            <p class="metric-desc">Ownership verification remains with the originating partner.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Report a Lost Item Section & Saved Report Summary -->
+    <section class="section report-section" id="report" aria-labelledby="report-heading">
+      <div class="container">
+        <div class="report-layout">
+          <div class="card form-card">
+            <div class="report-form-head">
+              <p class="report-eyebrow">
+                <span class="report-eyebrow-dot" aria-hidden="true"></span>
+                Step 1 · Item Intake
+              </p>
+              <h2 id="report-heading" class="report-heading">Tell us what you've lost</h2>
+              <p class="report-subtitle">
+                Share only general, non-identifying details needed to match recovered items. Never include passport numbers, payment cards, or personal contact details.
+              </p>
+            </div>
+
+            <form id="coordinator-report-form" class="intake-form" novalidate>
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="item-category" class="field-label">Item category <span class="req" aria-hidden="true">*</span></label>
+                  <select id="item-category" name="category" class="field-control field-select" required>
+                    <option value="">Select a category</option>
+                    <option value="bags">Bags &amp; Luggage</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="documents">Documents &amp; Folios</option>
+                    <option value="accessories">Accessories &amp; Wallets</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="item-color" class="field-label">Primary colour <span class="opt">(optional)</span></label>
+                  <input
+                    id="item-color"
+                    name="color"
+                    type="text"
+                    maxlength="40"
+                    class="field-control"
+                    placeholder="e.g., black, olive, silver"
+                  >
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="item-description" class="field-label">General item description <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="item-description"
+                  name="description"
+                  rows="3"
+                  maxlength="500"
+                  class="field-control"
+                  placeholder="Describe visible exterior features such as material, size, or clasp"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="item-date" class="field-label">Approximate date lost <span class="opt">(optional)</span></label>
+                  <input id="item-date" name="dateLost" type="date" class="field-control">
+                </div>
+
+                <div class="field-group">
+                  <label for="item-locations" class="field-label">Location hints <span class="opt">(comma-separated)</span></label>
+                  <input
+                    id="item-locations"
+                    name="locationHints"
+                    type="text"
+                    maxlength="240"
+                    class="field-control"
+                    placeholder="e.g., Terminal 2, Gate B14, Hotel lobby"
+                  >
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-report-primary">
+                  <svg class="btn-icon-lime" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                    <polyline points="17 21 17 13 7 13 7 21"/>
+                    <polyline points="7 3 7 8 15 8"/>
+                  </svg>
+                  <span>Save Lost-Item Report</span>
+                </button>
+                <button type="button" id="clear-report-btn" class="btn btn-report-secondary">Reset Form</button>
+              </div>
+
+              <p id="report-form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="card summary-card" aria-labelledby="summary-heading">
+            <div class="summary-card-head">
+              <div class="summary-head-left">
+                <span class="summary-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 id="summary-heading" class="summary-title">Your Report Summary</h3>
+                  <p class="summary-subtitle">Non-identifying search profile</p>
+                </div>
+              </div>
+              <span class="summary-badge">Tab Only</span>
+            </div>
+
+            <div id="saved-report-summary" class="summary-body" aria-live="polite">
+              <div class="summary-empty-state">
+                <span class="summary-empty-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                </span>
+                <p class="summary-empty-title">No report saved yet</p>
+                <p class="summary-empty">
+                  Complete the item details on the left to prepare your search profile for consent-gated partner discovery.
+                </p>
+              </div>
+            </div>
+
+            <div class="amber-notice" role="note">
+              <svg class="amber-notice-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <div>
+                <strong>Browser-tab-only demo storage:</strong> Saved reports remain in local tab memory only, are never uploaded to a central database, and clear automatically when you reload this page.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Connected Discovery Network (Airport & Hotel Active · Taxi, Mall Planned) -->
+    <section class="section network-section" id="partners" aria-labelledby="partners-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="report-eyebrow">
+              <span class="report-eyebrow-dot" aria-hidden="true"></span>
+              Step 2 · Partner Network
+            </p>
+            <h2 id="partners-heading" class="section-title">Connected discovery network</h2>
+            <p class="section-subtitle">
+              LostLink coordinates searches across independent lost-and-found partners, with your permission.
+            </p>
+          </div>
+          <span class="policy-pill">Closed Peer Policy · 2 Active · 2 Planned</span>
+        </div>
+
+        <!-- Network Architecture Diagram -->
+        <div class="discovery-diagram" role="img" aria-label="Connected discovery network diagram showing LostLink Coordinator connected with solid electric-lime links to two active demo partners (Airport on port 8082 and Hotel on port 8083), and with dashed links to two planned partners (Taxi and Mall).">
+          <div class="diagram-bar">
+            <span class="diagram-bar-title">Partner Discovery Architecture</span>
+            <span class="diagram-bar-meta">Consent-Gated · Read-Only Bridge</span>
+          </div>
+
+          <div class="diagram-body">
+            <!-- Central Coordinator Node -->
+            <div class="diagram-hub-row">
+              <div class="diagram-hub">
+                <span class="diagram-hub-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                </span>
+                <div class="diagram-hub-text">
+                  <span class="diagram-hub-name">LostLink Coordinator</span>
+                  <span class="diagram-hub-sub">Consent Gate · Deterministic Ranking · localhost:8081</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fan-out SVG Connectors (Desktop) -->
+            <svg class="diagram-connectors" viewBox="0 0 1000 88" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="ll-net-active" x1="500" y1="0" x2="125" y2="88" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2a9d8f"/>
+                  <stop offset="100%" stop-color="#b8f229"/>
+                </linearGradient>
+              </defs>
+              <!-- Planned dashed connectors (Taxi, Mall) -->
+              <path d="M 500 0 C 500 44, 625 34, 625 88" stroke="rgba(148, 163, 184, 0.34)" stroke-width="1.6" stroke-dasharray="6 6"/>
+              <path d="M 500 0 C 500 48, 875 26, 875 88" stroke="rgba(148, 163, 184, 0.30)" stroke-width="1.6" stroke-dasharray="6 6"/>
+
+              <!-- Active solid electric-lime connectors (Airport & Hotel) -->
+              <path d="M 500 0 C 500 48, 125 26, 125 88" stroke="#b8f229" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 500 0 C 500 48, 125 26, 125 88" stroke="url(#ll-net-active)" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 500 0 C 500 44, 375 34, 375 88" stroke="#b8f229" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 500 0 C 500 44, 375 34, 375 88" stroke="url(#ll-net-active)" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- Terminal dots -->
+              <circle class="net-pulse-dot" cx="125" cy="84" r="4.5" fill="#b8f229"/>
+              <circle class="net-pulse-dot" cx="375" cy="84" r="4.5" fill="#b8f229"/>
+              <circle cx="625" cy="84" r="3.2" fill="#475569"/>
+              <circle cx="875" cy="84" r="3.2" fill="#475569"/>
+            </svg>
+
+            <!-- Four Partner Nodes -->
+            <div class="diagram-nodes-grid">
+              <div class="diagram-node diagram-node-active">
+                <div class="diagram-node-top">
+                  <span class="diagram-node-icon diagram-node-icon-active" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                    </svg>
+                  </span>
+                  <span class="net-pill net-pill-active">Active</span>
+                </div>
+                <h3 class="diagram-node-title">Airport</h3>
+                <p class="diagram-node-desc">Skyline International Airport (Demo)</p>
+                <span class="diagram-node-port mono">Port 8082 · Live Bridge</span>
+              </div>
+
+              <div class="diagram-node diagram-node-active">
+                <div class="diagram-node-top">
+                  <span class="diagram-node-icon diagram-node-icon-active" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 21h18"/>
+                      <path d="M5 21V7l8-4v18"/>
+                      <path d="M19 21V11l-6-4"/>
+                      <path d="M9 9v.01"/>
+                      <path d="M9 12v.01"/>
+                      <path d="M9 15v.01"/>
+                    </svg>
+                  </span>
+                  <span class="net-pill net-pill-active">Active</span>
+                </div>
+                <h3 class="diagram-node-title">Hotel</h3>
+                <p class="diagram-node-desc">Harborview Grand Hotel (Demo)</p>
+                <span class="diagram-node-port mono">Port 8083 · Live Bridge</span>
+              </div>
+
+              <div class="diagram-node diagram-node-planned">
+                <div class="diagram-node-top">
+                  <span class="diagram-node-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                      <circle cx="7" cy="17" r="2"/>
+                      <path d="M9 17h6"/>
+                      <circle cx="17" cy="17" r="2"/>
+                    </svg>
+                  </span>
+                  <span class="net-pill net-pill-planned">Planned</span>
+                </div>
+                <h3 class="diagram-node-title">Taxi</h3>
+                <p class="diagram-node-desc">Not implemented.</p>
+                <span class="diagram-node-port">Future partner agent</span>
+              </div>
+
+              <div class="diagram-node diagram-node-planned">
+                <div class="diagram-node-top">
+                  <span class="diagram-node-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                      <line x1="3" y1="6" x2="21" y2="6"/>
+                      <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                  </span>
+                  <span class="net-pill net-pill-planned">Planned</span>
+                </div>
+                <h3 class="diagram-node-title">Mall</h3>
+                <p class="diagram-node-desc">Not implemented.</p>
+                <span class="diagram-node-port">Future partner agent</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-footer">
+            <span class="net-legend-item">
+              <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
+              Solid electric-lime link: Active Demo Partners (Airport &amp; Hotel)
+            </span>
+            <span class="net-legend-item">
+              <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
+              Dashed link: Planned Partner Integration (Not implemented)
+            </span>
+          </div>
+        </div>
+
+        <!-- Compact Partner Status & Desk Details -->
+        <div class="partner-status-header">
+          <h3 class="partner-status-title">Partner details &amp; live search status</h3>
+          <p class="partner-status-note">Status badges update automatically when a consent-gated search runs.</p>
+        </div>
+
+        <div id="partner-status-grid" class="partner-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. Search Results & Ranked Match Cards -->
+    <section class="section results-section" id="results" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="report-eyebrow">
+              <span class="report-eyebrow-dot" aria-hidden="true"></span>
+              Step 3 · Deterministic Matching
+            </p>
+            <h2 id="results-heading" class="section-title">Your potential matches</h2>
+            <p class="section-subtitle">
+              Review items discovered across connected lost-and-found locations. Matches are ranked deterministically in JavaScript—never invented by an AI model.
+            </p>
+          </div>
+          <span class="policy-pill">0–100 Deterministic Score</span>
+        </div>
+
+        <!-- Search Status Strip -->
+        <div class="results-status-bar" aria-label="Search status overview">
+          <div class="results-status-item">
+            <span class="results-status-dot results-status-dot-ready" aria-hidden="true"></span>
+            <span class="results-status-label">Search Status</span>
+            <span class="results-status-value">Ready for consent-gated discovery</span>
+          </div>
+          <div class="results-status-item">
+            <span class="results-status-label">Active Partners</span>
+            <span class="results-status-value">Airport &amp; Hotel (Demo) · 2 Planned</span>
+          </div>
+          <div class="results-status-item">
+            <span class="results-status-label">Scoring Formula</span>
+            <span class="results-status-value">Category +30 · Keywords +40 · Colour +15 · Date +15</span>
+          </div>
+        </div>
+
+        <div class="amber-banner" role="note">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span><strong>Simulated Demo Notice:</strong> All match results are fictional demonstration summaries. LostLink never approves ownership claims—use each match's partner link to continue on that partner's desk.</span>
+        </div>
+
+        <div id="ranked-results-list" class="results-list" aria-live="polite">
+          <div class="results-empty">
+            <h3>Your search results will appear here.</h3>
+            <p>
+              Save a lost-item report above and run a consent-gated search with the LostLink AI Assistant. Potential matches from connected partners will appear here with deterministic scores, match explanations, and direct partner claim links.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LostLink Coordinator AI Assistant (Preserved Runtime Mount) -->
+    <section class="section assistant-section" id="assistant-section" aria-labelledby="assistant-heading">
+      <div class="container">
+        <section id="assistant" class="assistant card">
+          <div class="assistant-head">
+            <div class="assistant-head-brand">
+              <span class="assistant-avatar" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+                  <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+                </svg>
+              </span>
+              <div class="assistant-head-copy">
+                <div class="assistant-title-row">
+                  <h2 id="assistant-heading">LostLink AI Assistant</h2>
+                  <span class="assistant-actions-pill">3 website actions connected</span>
+                </div>
+                <p class="assistant-subtitle">Your intelligent lost-and-found companion.</p>
+              </div>
+            </div>
+            <p id="assistant-status" role="status">
+              Connecting the assistant...
+            </p>
+          </div>
+
+          <div class="assistant-body">
+            <!-- Engaging Welcome & Suggested Prompts -->
+            <div class="assistant-welcome" aria-label="Getting started">
+              <div class="assistant-welcome-copy">
+                <h3 class="assistant-welcome-title">Let's help you find what you've lost.</h3>
+                <p class="assistant-welcome-desc">
+                  Describe your item to save a local search profile and query our active <strong>Airport (Demo)</strong> partner with your consent. Hotel, Taxi, and Mall are planned integrations.
+                </p>
+              </div>
+              <div class="assistant-prompts" role="group" aria-label="Suggested prompts">
+                <button
+                  type="button"
+                  class="prompt-card"
+                  data-prompt="Help me describe something I've lost so I can save a lost-item report."
+                  onclick="(function(b){var i=document.getElementById('ns-input');if(i){i.value=b.dataset.prompt;i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));}})(this)"
+                >
+                  <span class="prompt-card-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"/>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                  </span>
+                  <span class="prompt-card-body">
+                    <span class="prompt-card-text">Describe a lost item</span>
+                    <span class="prompt-card-sub">Help me describe something I've lost.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="prompt-card"
+                  data-prompt="Search for recovered items matching my lost-item description at the airport."
+                  onclick="(function(b){var i=document.getElementById('ns-input');if(i){i.value=b.dataset.prompt;i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));}})(this)"
+                >
+                  <span class="prompt-card-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"/>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                  </span>
+                  <span class="prompt-card-body">
+                    <span class="prompt-card-text">Find a matching item</span>
+                    <span class="prompt-card-sub">Search for items matching my description.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="prompt-card"
+                  data-prompt="Explain how LostLink identifies and ranks potential matches with partner consent."
+                  onclick="(function(b){var i=document.getElementById('ns-input');if(i){i.value=b.dataset.prompt;i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));}})(this)"
+                >
+                  <span class="prompt-card-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                      <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                  </span>
+                  <span class="prompt-card-body">
+                    <span class="prompt-card-text">Understand smart matching</span>
+                    <span class="prompt-card-sub">Explain how LostLink identifies potential matches.</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-tools">
+                <div data-ns-slot="agents"></div>
+                <details class="assistant-settings">
+                  <summary>AI model settings</summary>
+                  <div data-ns-slot="settings"></div>
+                </details>
+              </div>
+              <div data-ns-slot="chat"></div>
+            </div>
+          </div>
+
+          <div class="assistant-privacy-footer" role="note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Your information stays within the LostLink coordination flow.</span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </span>
+          <span class="footer-brand-name">LostLink</span>
+          <span class="footer-tagline">Lost anywhere. Found everywhere.</span>
+        </div>
+        <p class="footer-desc">
+          Decentralized multi-agent lost-and-found coordinator built for the Open Agentic Web Challenge (MVP Profile 0.3).
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Overview</a>
+        <a href="#report">Report Item</a>
+        <a href="#partners">Network</a>
+        <a href="#results">Matches</a>
+        <a href="#assistant">AI Assistant</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>
+        <strong>Demo Disclaimer:</strong> LostLink and all four partner desks (Skyline International Airport, Harborview Grand Hotel, MetroCab Co-op, and Westgate Galleria Mall) are fictional hackathon demonstrations. Static JavaScript datasets are publicly readable, and no real-world lost-and-found systems or ownership verifications are performed.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

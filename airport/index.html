@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skyline International Airport — LostLink Airport Lost &amp; Found (Demo)</title>
+  <meta name="description" content="Skyline International Airport Lost &amp; Found demonstration desk on the LostLink Open Agentic Web network.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Demo Banner -->
+  <div class="demo-ribbon" role="note">
+    <div class="container demo-ribbon-inner">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <span><strong>Fictional Demo Desk:</strong> Skyline International Airport is a simulated Open Agentic Web partner for LostLink. Not connected to any real airport.</span>
+    </div>
+  </div>
+
+  <!-- 1. Navigation -->
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <a href="#home" class="brand-link" aria-label="LostLink Airport Lost and Found Home">
+          <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="4" fill="#141618"/>
+            <path d="M8 21L14.5 11H19L12.5 21H8Z" fill="#C8F135"/>
+            <path d="M16.5 21L20.5 14.8H24L20 21H16.5Z" fill="#F7F4ED"/>
+            <circle cx="22.5" cy="10.5" r="2.2" fill="#E85D4A"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">LostLink</span>
+            <span class="brand-divider" aria-hidden="true">/</span>
+            <span class="brand-partner">Airport Lost &amp; Found</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#report" class="nav-link">Report Lost Item</a></li>
+          <li><a href="#found-items" class="nav-link">Found Items</a></li>
+          <li><a href="#track-claim" class="nav-link">Track Claim</a></li>
+          <li><a href="#airport-info" class="nav-link">Contact</a></li>
+          <li><a href="#assistant" class="nav-link nav-link-accent">AI Assistant</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="partner-pill">
+            <span class="partner-pill-code">SKY · T1–T3</span>
+            <span class="partner-pill-label">Airport Partner · Skyline International Airport (Demo)</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            Lost something? <em>Let's bring it back.</em>
+          </h1>
+
+          <p class="hero-lead">
+            Centralized recovery desk for Skyline International Airport. Search items logged across Terminals 1–3, security checkpoints, boarding gates, and baggage claim—or ask our LostLink agent directly.
+          </p>
+
+          <form class="hero-search" action="#found-items" method="get" role="search" aria-label="Search recovered airport items">
+            <label for="hero-search-input" class="sr-only">Describe the item you lost</label>
+            <div class="search-bar">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"/>
+                <path d="M20 20l-3.8-3.8"/>
+              </svg>
+              <input
+                id="hero-search-input"
+                name="q"
+                type="search"
+                class="search-input"
+                placeholder="e.g., black leather wallet, wireless headphones, navy carry-on..."
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-lime search-submit">Search</button>
+            </div>
+          </form>
+
+          <div class="category-shortcuts" aria-label="Quick category shortcuts">
+            <span class="shortcuts-label">Quick browse:</span>
+            <div class="shortcuts-list">
+              <a href="#found-items" class="shortcut-chip" data-category="bags">Bags</a>
+              <a href="#found-items" class="shortcut-chip" data-category="electronics">Electronics</a>
+              <a href="#found-items" class="shortcut-chip" data-category="documents">Documents</a>
+              <a href="#found-items" class="shortcut-chip" data-category="accessories">Accessories</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Aviation Concourse & Recovery Board Visual -->
+        <aside class="hero-visual" aria-label="Airport terminal recovery overview">
+          <div class="terminal-board">
+            <div class="board-header">
+              <div class="board-title-group">
+                <span class="board-kicker">SKYLINE INTL · RECOVERY BOARD</span>
+                <span class="board-subtitle">Concourse Intake Status (Demo)</span>
+              </div>
+              <span class="board-badge">OPEN · 06:00–22:00</span>
+            </div>
+
+            <!-- Architectural Concourse SVG Illustration -->
+            <div class="board-illustration" aria-hidden="true">
+              <svg viewBox="0 0 460 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="concourse-svg">
+                <!-- Sky & architectural horizon -->
+                <rect width="460" height="200" fill="#1A1D20"/>
+                <!-- Subtle structural grid -->
+                <path d="M0 156H460" stroke="#2D3338" stroke-width="1"/>
+                <path d="M0 120H460" stroke="#23282C" stroke-width="1" stroke-dasharray="3 5"/>
+                <path d="M92 20V156M184 20V156M276 20V156M368 20V156" stroke="#23282C" stroke-width="1"/>
+                <!-- Sweeping terminal roof canopy -->
+                <path d="M18 118C105 56 265 44 442 86" stroke="#F7F4ED" stroke-width="2"/>
+                <path d="M18 126C108 68 265 56 442 94" stroke="#4A525A" stroke-width="1"/>
+                <!-- Structural terminal ribs -->
+                <path d="M88 84L76 156M168 68L162 156M258 67L258 156M348 76L354 156" stroke="#363C42" stroke-width="1.5"/>
+                <!-- Stylized aircraft silhouette approaching -->
+                <g transform="translate(302, 26)">
+                  <path d="M0 14L44 10L56 3L61 4L54 11L72 10L78 6L82 7L77 12L81 15L77 16L71 14L52 16L58 24L53 25L41 16L4 17L0 14Z" fill="#C8F135"/>
+                </g>
+                <!-- Terminal gate beacons -->
+                <circle cx="88" cy="84" r="3.5" fill="#C8F135"/>
+                <circle cx="168" cy="68" r="3.5" fill="#F7F4ED"/>
+                <circle cx="258" cy="67" r="3.5" fill="#E85D4A"/>
+                <circle cx="348" cy="76" r="3.5" fill="#C8F135"/>
+                <!-- Gate labels -->
+                <text x="64" y="178" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">T1 · SEC</text>
+                <text x="150" y="178" fill="#F7F4ED" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">T2 · GATES</text>
+                <text x="242" y="178" fill="#E85D4A" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">DESK L-04</text>
+                <text x="334" y="178" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">T3 · BAG</text>
+              </svg>
+            </div>
+
+            <!-- Split-Flap Terminal Coverage Rows -->
+            <div class="board-rows">
+              <div class="board-row">
+                <span class="board-code">T1</span>
+                <span class="board-zone">Domestic Gates &amp; Security</span>
+                <span class="board-status status-active">LOGGED</span>
+              </div>
+              <div class="board-row">
+                <span class="board-code">T2</span>
+                <span class="board-zone">International Arrivals &amp; Desk L-04</span>
+                <span class="board-status status-highlight">HUB DESK</span>
+              </div>
+              <div class="board-row">
+                <span class="board-code">T3</span>
+                <span class="board-zone">Baggage Claim &amp; Express Rail</span>
+                <span class="board-status status-active">LOGGED</span>
+              </div>
+            </div>
+
+            <div class="board-footer">
+              <span>Independent Open Agentic Web Partner</span>
+              <span class="mono">Read-Only Bridge</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. How It Works -->
+    <section class="section section-ivory" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Recovery Process</p>
+          <h2 id="how-heading" class="section-title">Three steps from concourse to reunion</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 class="step-title">Tell us what you lost.</h3>
+            <p class="step-desc">
+              Share general item traits—category, color, approximate time, and terminal zone—via the search bar, lost-item form, or LostLink AI Assistant.
+            </p>
+          </li>
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 class="step-title">Explore possible matches.</h3>
+            <p class="step-desc">
+              Review redacted public summaries of recently recovered items logged at Skyline International Airport without exposing sensitive personal details.
+            </p>
+          </li>
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 class="step-title">Verify ownership with the airport team.</h3>
+            <p class="step-desc">
+              Reference the item code directly with the airport Lost &amp; Found desk to confirm distinguishing details and arrange collection.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Found Items -->
+    <section class="section section-paper" id="found-items" aria-labelledby="found-heading">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="eyebrow">Airport Inventory</p>
+            <h2 id="found-heading" class="section-title">Recently recovered</h2>
+          </div>
+          <p class="section-note">
+            Public summaries omit serial numbers, document numbers, and hidden markings to protect item owners.
+          </p>
+        </div>
+
+        <div class="disclaimer-box" role="note">
+          <span class="disclaimer-tag">Fictional Demo Inventory</span>
+          <p>
+            All items below are fictional demonstration entries for the LostLink hackathon prototype. No real airport property or passenger data is displayed.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar" role="group" aria-label="Filter recovered items by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Items <span class="filter-count">6</span></button>
+          <button type="button" class="filter-btn" data-filter="bags" aria-pressed="false">Bags</button>
+          <button type="button" class="filter-btn" data-filter="electronics" aria-pressed="false">Electronics</button>
+          <button type="button" class="filter-btn" data-filter="documents" aria-pressed="false">Documents</button>
+          <button type="button" class="filter-btn" data-filter="accessories" aria-pressed="false">Accessories</button>
+        </div>
+
+        <!-- Search Results Container -->
+        <div id="found-items-results" class="items-grid" aria-live="polite">
+          <article class="item-card" data-category="accessories">
+            <div class="item-card-top">
+              <span class="item-category">Accessories</span>
+              <span class="item-ref mono">AIR-2026-0412</span>
+            </div>
+            <h3 class="item-title">Black leather bifold wallet</h3>
+            <p class="item-desc">
+              Matte black leather wallet with a metallic clasp, recovered near gate seating.
+            </p>
+            <dl class="item-meta">
+              <div>
+                <dt>Location</dt>
+                <dd>Terminal 2 · Gate B14</dd>
+              </div>
+              <div>
+                <dt>Date Found</dt>
+                <dd>Dec 12, 2026</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="item-card" data-category="electronics">
+            <div class="item-card-top">
+              <span class="item-category">Electronics</span>
+              <span class="item-ref mono">AIR-2026-0418</span>
+            </div>
+            <h3 class="item-title">Wireless over-ear headphones</h3>
+            <p class="item-desc">
+              Charcoal over-ear noise-cancelling headphones inside a zippered fabric travel case.
+            </p>
+            <dl class="item-meta">
+              <div>
+                <dt>Location</dt>
+                <dd>Terminal 1 · Security Lane 4</dd>
+              </div>
+              <div>
+                <dt>Date Found</dt>
+                <dd>Dec 13, 2026</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="item-card" data-category="bags">
+            <div class="item-card-top">
+              <span class="item-category">Bags</span>
+              <span class="item-ref mono">AIR-2026-0421</span>
+            </div>
+            <h3 class="item-title">Olive canvas weekend backpack</h3>
+            <p class="item-desc">
+              Medium olive-green canvas backpack with twin brass buckles and padded shoulder straps.
+            </p>
+            <dl class="item-meta">
+              <div>
+                <dt>Location</dt>
+                <dd>Terminal 3 · Baggage Carousel 6</dd>
+              </div>
+              <div>
+                <dt>Date Found</dt>
+                <dd>Dec 13, 2026</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="item-card" data-category="documents">
+            <div class="item-card-top">
+              <span class="item-category">Documents</span>
+              <span class="item-ref mono">AIR-2026-0425</span>
+            </div>
+            <h3 class="item-title">Navy travel document wallet</h3>
+            <p class="item-desc">
+              Folded navy-blue travel folio containing boarding pass sleeve and travel itinerary booklet.
+            </p>
+            <dl class="item-meta">
+              <div>
+                <dt>Location</dt>
+                <dd>Terminal 2 · Immigration Hall</dd>
+              </div>
+              <div>
+                <dt>Date Found</dt>
+                <dd>Dec 14, 2026</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="item-card" data-category="electronics">
+            <div class="item-card-top">
+              <span class="item-category">Electronics</span>
+              <span class="item-ref mono">AIR-2026-0429</span>
+            </div>
+            <h3 class="item-title">13-inch silver laptop in grey sleeve</h3>
+            <p class="item-desc">
+              Slim silver notebook computer inside a padded heather-grey felt protective sleeve.
+            </p>
+            <dl class="item-meta">
+              <div>
+                <dt>Location</dt>
+                <dd>Terminal 1 · Lounge Seating West</dd>
+              </div>
+              <div>
+                <dt>Date Found</dt>
+                <dd>Dec 14, 2026</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="item-card" data-category="accessories">
+            <div class="item-card-top">
+              <span class="item-category">Accessories</span>
+              <span class="item-ref mono">AIR-2026-0433</span>
+            </div>
+            <h3 class="item-title">Tortoiseshell eyeglasses in hard case</h3>
+            <p class="item-desc">
+              Prescription frames with amber tortoiseshell rims stored inside a forest-green hard case.
+            </p>
+            <dl class="item-meta">
+              <div>
+                <dt>Location</dt>
+                <dd>Terminal 3 · Express Rail Concourse</dd>
+              </div>
+              <div>
+                <dt>Date Found</dt>
+                <dd>Dec 15, 2026</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Report Lost Item & 6. Claim Tracking -->
+    <section class="section section-charcoal" id="report" aria-labelledby="report-heading">
+      <div class="container forms-split">
+        <!-- Report Lost Item -->
+        <div class="form-panel">
+          <p class="eyebrow eyebrow-lime">File a Report</p>
+          <h2 id="report-heading" class="section-title section-title-light">Report a lost item</h2>
+          <p class="panel-intro">
+            Log general details of an item misplaced at Skyline International Airport. Keep descriptions non-sensitive; verification details are confirmed only at the desk.
+          </p>
+
+          <form id="report-lost-form" class="lost-form" action="#report" method="post">
+            <div class="field-group">
+              <label for="report-category" class="field-label">Item category</label>
+              <select id="report-category" name="category" class="field-control" required>
+                <option value="">Select a category</option>
+                <option value="bags">Bags &amp; Luggage</option>
+                <option value="electronics">Electronics</option>
+                <option value="documents">Documents &amp; Folios</option>
+                <option value="accessories">Accessories &amp; Wallets</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="report-description" class="field-label">Item description</label>
+              <textarea
+                id="report-description"
+                name="description"
+                rows="4"
+                class="field-control"
+                placeholder="Color, material, brand, or visible exterior features (avoid ID or payment card numbers)"
+                required
+              ></textarea>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="report-location" class="field-label">Last-seen location</label>
+                <input
+                  id="report-location"
+                  name="location"
+                  type="text"
+                  class="field-control"
+                  placeholder="e.g., Terminal 2, Gate B14"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="report-date" class="field-label">Approximate date</label>
+                <input
+                  id="report-date"
+                  name="date"
+                  type="date"
+                  class="field-control"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-lime">Submit Lost Item Report</button>
+              <span class="form-hint">Simulated in-memory demo report (clears on page reload).</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Claim Tracking -->
+        <div class="form-panel form-panel-track" id="track-claim" aria-labelledby="track-heading">
+          <p class="eyebrow eyebrow-coral">Claim Status</p>
+          <h2 id="track-heading" class="section-title section-title-light">Track a claim</h2>
+          <p class="panel-intro">
+            Already have an airport recovery or claim reference? Enter it below to check the simulated status of your claim with the airport desk.
+          </p>
+
+          <div class="demo-callout-dark" role="note">
+            <strong>Simulated Demo Notice:</strong> Claim tracking is a demonstration interface only and is <em>not</em> connected to real airport property databases or live verification systems.
+          </div>
+
+          <form id="track-claim-form" class="track-form" action="#track-claim" method="get">
+            <div class="field-group">
+              <label for="claim-reference-input" class="field-label">Claim or item reference</label>
+              <div class="track-input-row">
+                <input
+                  id="claim-reference-input"
+                  name="ref"
+                  type="text"
+                  class="field-control mono"
+                  placeholder="AIR-2026-0412"
+                  autocomplete="off"
+                >
+                <button type="submit" class="btn btn-coral">Check Status</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="claim-preview" aria-label="Sample claim workflow stages">
+            <p class="claim-preview-label">Typical airport verification stages (Demo)</p>
+            <ol class="claim-timeline">
+              <li class="timeline-step is-done">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div>
+                  <strong>Reference Logged</strong>
+                  <span>Item code matched to concourse intake desk.</span>
+                </div>
+              </li>
+              <li class="timeline-step is-current">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div>
+                  <strong>Ownership Verification</strong>
+                  <span>Airport staff confirm distinguishing details directly.</span>
+                </div>
+              </li>
+              <li class="timeline-step">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div>
+                  <strong>Ready for Collection</strong>
+                  <span>Pickup arranged at Terminal 2, Desk L-04.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Airport Information -->
+    <section class="section section-ivory" id="airport-info" aria-labelledby="info-heading">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="eyebrow">Desk &amp; Concourse Directory</p>
+            <h2 id="info-heading" class="section-title">Skyline International Airport Information</h2>
+          </div>
+          <span class="demo-badge-outline">Fictional Demo Details</span>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-block">
+            <p class="info-kicker">01 · Lost &amp; Found Desk</p>
+            <h3 class="info-title">Terminal 2 · Arrivals Level</h3>
+            <p class="info-body">
+              Concourse B, Recovery Desk L-04 (adjacent to Ground Transport Exit 3). Central holding facility for all three terminals.
+            </p>
+          </article>
+
+          <article class="info-block">
+            <p class="info-kicker">02 · Terminal Coverage</p>
+            <h3 class="info-title">Terminals 1, 2 &amp; 3</h3>
+            <p class="info-body">
+              Covers Domestic Concourse A (T1), International Gates B–C (T2), Baggage Claim 1–8, and Express Rail Platform (T3).
+            </p>
+          </article>
+
+          <article class="info-block">
+            <p class="info-kicker">03 · Operating Hours</p>
+            <h3 class="info-title">Daily · 06:00 – 22:00</h3>
+            <p class="info-body">
+              Open seven days a week, including public holidays. Overnight recoveries are catalogued at 06:30 the following morning.
+            </p>
+          </article>
+
+          <article class="info-block">
+            <p class="info-kicker">04 · Contact Desk (Demo)</p>
+            <h3 class="info-title">+1 (555) 014-8200</h3>
+            <p class="info-body">
+              Email: <span class="mono">lostfound@skyline-airport.example</span><br>
+              Fictional contact details for demonstration purposes only.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LostLink AI Assistant -->
+    <div class="assistant-band">
+      <div class="container">
+        <section id="assistant" class="assistant">
+          <h2 id="assistant-heading">Ask LostLink Airport Assistant</h2>
+          <p id="assistant-status" role="status">
+            Connecting the assistant...
+          </p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>AI model settings</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="4" fill="#252A2E"/>
+            <path d="M8 21L14.5 11H19L12.5 21H8Z" fill="#C8F135"/>
+            <path d="M16.5 21L20.5 14.8H24L20 21H16.5Z" fill="#F7F4ED"/>
+            <circle cx="22.5" cy="10.5" r="2.2" fill="#E85D4A"/>
+          </svg>
+          <span><strong>LostLink</strong> · Lost anywhere. Found everywhere.</span>
+        </div>
+        <p class="footer-partner">
+          Independent Airport Partner Website: <strong>Skyline International Airport (Demo)</strong> — built for the Open Agentic Web Challenge (MVP Profile 0.3).
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#report">Report Lost Item</a>
+        <a href="#found-items">Found Items</a>
+        <a href="#track-claim">Track Claim</a>
+        <a href="#airport-info">Contact</a>
+        <a href="#assistant">AI Assistant</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>
+        <strong>Demo Disclaimer:</strong> This website is a fictional hackathon demonstration. All airport facilities, inventory records, contact details, and claim tracking workflows are simulated and not affiliated with any real-world airport or airline.
+      </p>
+    </div>
+  </footer>
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "lostlink_coordinator"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
