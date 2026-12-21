@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "taxi_lost_found",
+      "front_man": "taxi_lost_found_agent",
+      "aliases": [
+        "taxi_lost_found",
+        "taxi_lost_found_agent"
+      ],
+      "url": "taxi_lost_found"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

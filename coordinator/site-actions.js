@@ -66,7 +66,7 @@ class SiteActions {
       today: new Date().toISOString().slice(0, 10),
       partners: getPartners(),
       demoDisclaimer:
-        "LostLink Coordinator currently connects to two active fictional demo partners (Airport and Hotel); Taxi and Mall are planned integrations. No real-world organizations or live databases are connected.",
+        "LostLink Coordinator connects to four active fictional demo partners (Airport, Hotel, Taxi, and Mall). No real-world organizations or live databases are connected.",
     };
   }
 

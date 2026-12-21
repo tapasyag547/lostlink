@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetroCab Co-op — Lost &amp; Found | LostLink Partner (Demo)</title>
+  <meta name="description" content="MetroCab Co-op Lost & Found (Fictional Demo): search items recovered across fleet vehicles and taxi ranks, log a simulated lost-item report, or track a dispatch claim.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Fictional Demo Notice Bar -->
+  <div class="demo-ribbon" role="note">
+    <div class="container demo-ribbon-inner">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <span><strong>Fictional Demo Partner:</strong> MetroCab Co-op is a simulated LostLink taxi partner. All inventory records, reports, and claim requests exist only in this browser tab.</span>
+    </div>
+  </div>
+
+  <!-- 1. Navigation & Branding -->
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a href="#home" class="brand-group" aria-label="MetroCab Co-op Lost and Found Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17H3v-5l2.5-5h13L21 12v5h-2"/>
+            <path d="M9 7V4h6v3"/>
+            <circle cx="7.5" cy="17" r="2"/>
+            <circle cx="16.5" cy="17" r="2"/>
+            <path d="M9.5 17h5"/>
+          </svg>
+        </span>
+        <span class="brand-titles">
+          <span class="brand-name">MetroCab Co-op</span>
+          <span class="brand-sub">Lost &amp; Found · <span class="brand-lostlink">LostLink Partner</span></span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#found-items" class="nav-link">Found Items</a></li>
+          <li><a href="#report-lost" class="nav-link">Report Lost</a></li>
+          <li><a href="#track-claim" class="nav-link">Track Claim</a></li>
+          <li><a href="#desk-info" class="nav-link">Dispatch Desk</a></li>
+          <li><a href="#assistant-section" class="nav-link nav-link-yellow">AI Assistant</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="checker-strip" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section & Live Inventory Search -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            MetroCab Co-op · Fleet Dispatch Recovery
+          </p>
+          <h1 id="hero-heading" class="hero-title">
+            Left something in a cab?<br>
+            <span class="hero-accent">Check our dispatch log.</span>
+          </h1>
+          <p class="hero-lead">
+            Search items turned in by MetroCab drivers after every shift across airport corridors, downtown ranks, rail station pickups, and evening routes—or ask our Dispatch AI Assistant below.
+          </p>
+
+          <form class="hero-search" role="search" aria-label="Search recovered taxi items">
+            <label for="hero-search-input" class="sr-only">Describe your lost item or taxi route</label>
+            <input
+              id="hero-search-input"
+              type="search"
+              maxlength="200"
+              placeholder="Search e.g. umbrella, power bank, messenger bag, backseat, trunk..."
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-yellow">Search Inventory</button>
+          </form>
+
+          <div class="shortcut-row" aria-label="Category shortcuts">
+            <span class="shortcut-label">Quick filters:</span>
+            <button type="button" class="shortcut-chip" data-category="bags">Bags</button>
+            <button type="button" class="shortcut-chip" data-category="electronics">Electronics</button>
+            <button type="button" class="shortcut-chip" data-category="documents">Documents</button>
+            <button type="button" class="shortcut-chip" data-category="accessories">Accessories</button>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Dispatch Recovery Overview">
+          <div class="hero-card-head">
+            <span class="hero-card-badge">LostLink Taxi Partner · Port 8084</span>
+            <h2 class="hero-card-title">Central Dispatch Depot</h2>
+            <p class="hero-card-sub">Bay 4 · Passenger Recovery Window (Union Transit Plaza)</p>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Recovery Window</dt>
+              <dd>Daily 07:00 – 22:00 Local</dd>
+            </div>
+            <div>
+              <dt>Driver Drop-Box</dt>
+              <dd>24-Hour Shift Intake</dd>
+            </div>
+            <div>
+              <dt>Fleet Corridors</dt>
+              <dd>Airport · Downtown · Rail · Harbor</dd>
+            </div>
+            <div>
+              <dt>Ownership Check</dt>
+              <dd>In-person only at Depot (Demo)</dd>
+            </div>
+          </dl>
+
+          <p class="hero-card-note">
+            MetroCab Co-op exposes only read-only, PII-free search summaries to the LostLink Coordinator over an origin-locked bridge.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. How It Works -->
+    <section class="section section-alt" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Passenger Recovery Process
+          </p>
+          <h2 id="how-heading" class="section-title">How fleet item recovery works</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Search shift-end inventory</h3>
+            <p class="step-desc">Filter recently logged cab items by keyword, color, category, or route area without entering trip receipts or personal data.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Note the item reference</h3>
+            <p class="step-desc">Review public-safe exterior summaries and item codes (such as <span class="mono">TAX-2026-0501</span>) or log a simulated lost-item report.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Verify at Central Dispatch</h3>
+            <p class="step-desc">Submit a simulated claim reference and visit Bay 4 at Central Dispatch Depot. Ownership is never automatically approved online.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Recently Recovered Items Board -->
+    <section class="section" id="found-items" aria-labelledby="found-heading">
+      <div class="container">
+        <div class="board-header">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              Public-Safe Demo Inventory
+            </p>
+            <h2 id="found-heading" class="section-title">Recently recovered fleet items</h2>
+            <p class="section-subtitle">
+              General exterior descriptions only. Passenger details, driver logs, and serial numbers are never published.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter recovered items by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Items</button>
+            <button type="button" class="filter-btn" data-filter="bags" aria-pressed="false">Bags</button>
+            <button type="button" class="filter-btn" data-filter="electronics" aria-pressed="false">Electronics</button>
+            <button type="button" class="filter-btn" data-filter="documents" aria-pressed="false">Documents</button>
+            <button type="button" class="filter-btn" data-filter="accessories" aria-pressed="false">Accessories</button>
+          </div>
+        </div>
+
+        <div id="found-items-results" class="items-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. Report a Lost Item -->
+    <section class="section section-alt" id="report-lost" aria-labelledby="report-heading">
+      <div class="container split-layout">
+        <div class="split-intro">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Simulated Local Intake
+          </p>
+          <h2 id="report-heading" class="section-title">Report a lost item</h2>
+          <p class="section-subtitle">
+            Don't see your item in the current depot log? Record a general description in this browser tab so our demo dispatch desk can check current inventory for matches.
+          </p>
+          <div class="notice-card" role="note">
+            <strong>Privacy &amp; Demo Notice:</strong> Do not enter payment card numbers, phone numbers, home addresses, or ID documents. Reports are stored in memory for this browser tab only and clear on page reload.
+          </div>
+        </div>
+
+        <form id="report-lost-form" class="panel-card form-stack" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="report-category">Item category <span class="req" aria-hidden="true">*</span></label>
+              <select id="report-category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="bags">Bags &amp; Messenger Bags</option>
+                <option value="electronics">Electronics</option>
+                <option value="documents">Documents &amp; Folders</option>
+                <option value="accessories">Accessories</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="report-date">Approximate date lost <span class="req" aria-hidden="true">*</span></label>
+              <input id="report-date" name="date" type="date" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="report-location">Taxi route or cabin area <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="report-location"
+              name="location"
+              type="text"
+              maxlength="120"
+              placeholder="e.g., Downtown Financial Loop, backseat, Central Rail Station Rank"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="report-description">General item description <span class="req" aria-hidden="true">*</span></label>
+            <textarea
+              id="report-description"
+              name="description"
+              rows="3"
+              maxlength="500"
+              placeholder="Describe visible exterior details such as color, material, or cover (no PII)"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-charcoal">Log Simulated Lost Report</button>
+            <span class="form-hint">Simulated in-memory demo report (clears on page reload).</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Track Claim & Local Simulated Claim Request -->
+    <section class="section" id="track-claim" aria-labelledby="claim-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Dispatch Claim Verification
+          </p>
+          <h2 id="claim-heading" class="section-title">Track status or start a simulated claim</h2>
+          <p class="section-subtitle">
+            Check the status of a recovered item code (<span class="mono">TAX-2026-...</span>) or a simulated claim receipt (<span class="mono">CLM-MTC-...</span>), or submit a local simulated claim request below.
+          </p>
+        </div>
+
+        <div class="claim-grid">
+          <!-- Left: Track Status -->
+          <div class="panel-card">
+            <h3 class="panel-title">Check Claim or Item Status</h3>
+            <form id="track-claim-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="claim-reference-input">Reference code</label>
+                <div class="inline-field">
+                  <input
+                    id="claim-reference-input"
+                    name="reference"
+                    type="text"
+                    maxlength="40"
+                    placeholder="e.g., TAX-2026-0501 or CLM-MTC-3001"
+                    autocomplete="off"
+                  >
+                  <button type="submit" class="btn btn-yellow">Check Status</button>
+                </div>
+              </div>
+            </form>
+
+            <ol class="claim-timeline" aria-label="Verification stages">
+              <li class="timeline-step is-current">
+                <span class="timeline-dot" aria-hidden="true">1</span>
+                <div>
+                  <strong>Cataloged at Dispatch</strong>
+                  <p>Item logged into MetroCab Co-op's Central Dispatch demo inventory.</p>
+                </div>
+              </li>
+              <li class="timeline-step">
+                <span class="timeline-dot" aria-hidden="true">2</span>
+                <div>
+                  <strong>Pending Dispatch Verification</strong>
+                  <p>Simulated claim logged; awaiting in-person check at Bay 4.</p>
+                </div>
+              </li>
+              <li class="timeline-step">
+                <span class="timeline-dot" aria-hidden="true">3</span>
+                <div>
+                  <strong>Verified &amp; Returned</strong>
+                  <p>Released only after direct ownership verification at the depot window.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Right: Local-Only Simulated Claim Request -->
+          <div class="panel-card">
+            <h3 class="panel-title">Submit Simulated Claim Request</h3>
+            <p class="panel-lead">
+              Local page workflow only—never submitted automatically by AI agents. All requests remain pending verification by MetroCab Dispatch staff.
+            </p>
+            <form id="claim-request-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="claim-item-id">Recovered item code <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  id="claim-item-id"
+                  name="itemId"
+                  type="text"
+                  maxlength="40"
+                  placeholder="e.g., TAX-2026-0501"
+                  required
+                >
+              </div>
+              <div class="field">
+                <label for="claim-description-note">General verification note <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="claim-description-note"
+                  name="descriptionNote"
+                  rows="3"
+                  maxlength="400"
+                  placeholder="Describe where in the cab you left the item and general non-sensitive features (min. 10 characters)"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn btn-charcoal">Submit Simulated Claim</button>
+                <span class="form-hint">Never automatically approves ownership.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Dispatch Desk Contact & Coverage -->
+    <section class="section section-alt" id="desk-info" aria-labelledby="desk-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Dispatch Contact &amp; Fleet Coverage
+          </p>
+          <h2 id="desk-heading" class="section-title">MetroCab Co-op Central Dispatch Desk</h2>
+        </div>
+
+        <div class="desk-grid">
+          <article class="panel-card">
+            <h3 class="panel-title">Depot Location &amp; Hours</h3>
+            <dl class="desk-list">
+              <div>
+                <dt>Location</dt>
+                <dd>Central Dispatch Depot · Bay 4, Passenger Recovery Window (near Union Transit Plaza)</dd>
+              </div>
+              <div>
+                <dt>Operating Hours</dt>
+                <dd>Daily, 07:00 – 22:00 local time (24-hour driver drop-box at Central Dispatch Depot)</dd>
+              </div>
+              <div>
+                <dt>Dispatch Phone (Demo)</dt>
+                <dd class="mono">+1 (555) 019-7400</dd>
+              </div>
+              <div>
+                <dt>Dispatch Email (Demo)</dt>
+                <dd class="mono">dispatch-lostfound@metrocab-coop.example</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="panel-card">
+            <h3 class="panel-title">Fleet Corridors &amp; Ranks</h3>
+            <ul class="areas-list">
+              <li><strong>Airport Express Corridor</strong> — Arrivals Pickup Lanes &amp; Highway Shuttle Runs</li>
+              <li><strong>Downtown Financial Loop</strong> — Business District Ranks &amp; Curbside Drop-offs</li>
+              <li><strong>Central Rail Station Rank</strong> — North Plaza Taxi Stand &amp; Commuter Transfers</li>
+              <li><strong>Harborfront &amp; Civic Center</strong> — Evening Waterfront &amp; Theatre Routes</li>
+              <li><strong>Midtown Hotel Zone</strong> — Commercial Drop-off &amp; Shift-End Fleet Inspection</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AI Dispatch Assistant -->
+    <section class="section" id="assistant-section" aria-labelledby="assistant-heading">
+      <div class="container">
+        <section id="assistant" class="assistant-shell">
+          <div class="assistant-header">
+            <div class="assistant-brand">
+              <span class="assistant-badge-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 17H3v-5l2.5-5h13L21 12v5h-2"/>
+                  <path d="M9 7V4h6v3"/>
+                  <circle cx="7.5" cy="17" r="2"/>
+                  <circle cx="16.5" cy="17" r="2"/>
+                </svg>
+              </span>
+              <div>
+                <h2 id="assistant-heading" class="assistant-title">MetroCab Dispatch AI Assistant</h2>
+                <p class="assistant-subtitle">Search recovered cab items, check depot hours and corridors, or log a simulated lost report.</p>
+              </div>
+            </div>
+            <p id="assistant-status" class="assistant-status" role="status">
+              Connecting the dispatch assistant...
+            </p>
+          </div>
+
+          <div id="agent-app" class="assistant-mount"></div>
+
+          <p class="assistant-footnote">
+            Bring Your Own Key (BYOK): Your API key stays in this browser. Irreversible actions require your explicit confirmation before running.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="checker-strip" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">MetroCab Co-op — Lost &amp; Found (Demo)</p>
+        <p class="footer-copy">
+          Independent Open Agentic Web partner for LostLink. Fictional demonstration data only; not connected to any real taxi co-op or dispatch fleet.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="http://localhost:8081/" rel="noopener noreferrer">LostLink Coordinator</a>
+        <a href="#found-items">Inventory</a>
+        <a href="#track-claim">Track Claim</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

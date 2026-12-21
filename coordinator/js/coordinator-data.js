@@ -107,7 +107,7 @@ const PARTNERS = Object.freeze([
     networkUrl: "http://127.0.0.1:8084/taxi_lost_found",
     claimBaseUrl: "http://127.0.0.1:8084/#track-claim",
     coverage: "Fleet vehicles, airport/city corridors & dispatch depot",
-    integrationStatus: "planned",
+    integrationStatus: "active",
     isDemo: true,
   }),
   Object.freeze({
@@ -119,7 +119,7 @@ const PARTNERS = Object.freeze([
     networkUrl: "http://127.0.0.1:8085/mall_lost_found",
     claimBaseUrl: "http://127.0.0.1:8085/#track-claim",
     coverage: "Retail concourses, food court, cinema & parking decks",
-    integrationStatus: "planned",
+    integrationStatus: "active",
     isDemo: true,
   }),
 ]);

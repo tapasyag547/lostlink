@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "mall_lost_found"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

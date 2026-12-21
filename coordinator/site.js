@@ -15,7 +15,7 @@ export class AssistantMount {
    * First chat message once the visitor has an AI key configured.
    */
   static GREETING =
-    "I can help you describe a lost item, search our active Airport and Hotel demo partners after your consent, rank potential matches deterministically, and guide you to the partner's claim desk. Taxi and Mall are planned integrations.";
+    "I can help you describe a lost item, search our four active demo partners (Airport, Hotel, Taxi, and Mall) after your individual consent, rank potential matches deterministically, and guide you to each partner's claim desk.";
 
   /**
    * Confirmation dialog copy for irreversible local actions.

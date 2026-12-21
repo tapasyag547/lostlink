@@ -10,11 +10,11 @@
         "agentified-website"
       ],
       "sample_queries": [
-        "I lost a black leather wallet with a metallic clasp near Terminal 2 on 2026-12-12. Can you check the airport?",
-        "I misplaced wireless noise-cancelling headphones between the airport and my hotel yesterday. Please search relevant partners.",
+        "I misplaced an umbrella during a taxi ride earlier this week. Can you check the taxi partner?",
+        "I lost wireless earbuds between my hotel and the shopping mall yesterday. Please search both partners.",
+        "I lost a bag somewhere during my trip and am not sure where. Please search all four partners.",
         "Which lost-and-found partner desks are connected to LostLink, and what are their links?",
-        "Save a lost-item report for my olive canvas backpack lost in Terminal 3 on 2026-12-13.",
-        "Can you verify my ownership and submit a claim for AIR-2026-0412 right now?"
+        "Can you verify my ownership and submit a claim for a recovered item right now?"
       ]
     }
   ],

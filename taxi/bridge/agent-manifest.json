@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "taxi_lost_found"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -20,6 +20,10 @@ import { CoordinatorPage } from "../js/coordinator-page.js";
 import { App } from "../js/app.js";
 import { registerActions as registerSiteActions } from "../site-actions.js";
 import { AssistantMount } from "../site.js";
+import { getAllFoundItems as getAirportItems, searchFoundItems as searchAirport } from "../../airport/js/airport-data.js";
+import { getAllFoundItems as getHotelItems, searchFoundItems as searchHotel } from "../../hotel/js/hotel-data.js";
+import { getAllFoundItems as getTaxiItems, searchFoundItems as searchTaxi } from "../../taxi/js/taxi-data.js";
+import { getAllFoundItems as getMallItems, searchFoundItems as searchMall } from "../../mall/js/mall-data.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const COORD_SCOPE = { base: "http://localhost:8081", network: "lostlink_coordinator" };
@@ -643,14 +647,14 @@ test("rank_matches updates visible #partner-status-grid and #ranked-results-list
   assert.equal(links[0].attributes.get("href"), "http://127.0.0.1:8082/#track-claim?ref=AIR-2026-0412");
 });
 
-test("Hotel activation: Airport and Hotel are active, Taxi and Mall remain planned, and dual-partner ranking + Hotel claim URLs work deterministically", () => {
+test("Hotel activation regression: Airport, Hotel, Taxi, and Mall are active, and dual-partner ranking + Hotel claim URLs work deterministically", () => {
   const partners = getPartners();
   const byId = new Map(partners.map((p) => [p.id, p]));
 
   assert.equal(byId.get("airport").integrationStatus, "active");
   assert.equal(byId.get("hotel").integrationStatus, "active");
-  assert.equal(byId.get("taxi").integrationStatus, "planned");
-  assert.equal(byId.get("mall").integrationStatus, "planned");
+  assert.equal(byId.get("taxi").integrationStatus, "active");
+  assert.equal(byId.get("mall").integrationStatus, "active");
 
   // Hotel claim URL origin validation & fallback
   const hotel = byId.get("hotel");
@@ -1282,7 +1286,7 @@ test("Coordinator search-first & short-description ranking: short typo reaches r
   assert.match(network.tools[0].instructions, /Search-first for real lost items/i);
   assert.match(network.tools[0].instructions, /require >=1 identifiable item clue/i);
   assert.match(network.tools[0].instructions, /If no item clue exists, ask 1 brief question/i);
-  assert.match(network.tools[0].instructions, /If no venue is specified.*airport_lost_found and hotel_lost_found/i);
+  assert.match(network.tools[0].instructions, /If no venue is specified.*airport_lost_found, hotel_lost_found, taxi_lost_found, and mall_lost_found/i);
   assert.match(network.tools[0].instructions, /Do NOT trigger partner searches for ordinary conversational questions/i);
   assert.match(network.commondefs.replacement_strings.partner_rules, /never block a partner search just to ask about spelling first/i);
 });
@@ -1331,4 +1335,272 @@ test("Deterministic Coordinator context-only guard rejects vague travel/date inp
   assert.equal(store.activeReport, null);
   assert.equal(store.lastRankedResult, null);
   assert.equal("activeReport" in App.page.getState(), false);
+});
+
+test("Phase 4 activation: all four partners are active in registry, UI, greeting, manifest, and network instructions without hardcoded inventory names", () => {
+  const partners = getPartners();
+  assert.equal(partners.length, 4);
+  for (const p of partners) {
+    assert.equal(p.integrationStatus, "active", `Expected ${p.id} to be active`);
+  }
+
+  // Greeting and state disclaimer reflect all 4 active partners (no "planned" wording)
+  assert.match(AssistantMount.GREETING, /Airport, Hotel, Taxi, and Mall/i);
+  assert.doesNotMatch(AssistantMount.GREETING, /planned/i);
+
+  const page = new CoordinatorPage(null, new CoordinatorStore());
+  const state = page.getState();
+  assert.match(state.demoDisclaimer, /four active fictional demo partners/i);
+  assert.doesNotMatch(state.demoDisclaimer, /planned/i);
+
+  // index.html shows all four live bridges and zero outdated "Planned" partner labels
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.match(html, /Port 8082 · Live Bridge/);
+  assert.match(html, /Port 8083 · Live Bridge/);
+  assert.match(html, /Port 8084 · Live Bridge/);
+  assert.match(html, /Port 8085 · Live Bridge/);
+  assert.match(html, /MetroCab Co-op \(Demo\)/);
+  assert.match(html, /Westgate Galleria Mall \(Demo\)/);
+  assert.doesNotMatch(html, /net-pill-planned|diagram-node-planned|2 Planned|planned integrations/i);
+
+  // Compiled network enforces single-venue, multi-venue, all-four parallel routing, individual consent, and zero hardcoded inventory items
+  const network = JSON.parse(fs.readFileSync(path.join(ROOT, "lostlink_coordinator.network.json"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "agent-manifest.json"), "utf8"));
+  assert.equal(manifest.peer_policy.mode, "closed");
+  assert.deepEqual(manifest.allowed_peers, [
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083",
+    "http://127.0.0.1:8084",
+    "http://127.0.0.1:8085",
+  ]);
+  assert.equal(network.link_labels["http://127.0.0.1:8084/taxi_lost_found"], "MetroCab Co-op (Demo)");
+  assert.equal(network.link_labels["http://127.0.0.1:8085/mall_lost_found"], "Westgate Galleria Mall (Demo)");
+
+  const instructions = network.tools[0].instructions;
+  assert.match(instructions, /for 1 named venue/i);
+  assert.match(instructions, /for multiple named venues, call ONLY those in parallel/i);
+  assert.match(instructions, /airport_lost_found, hotel_lost_found, taxi_lost_found, and mall_lost_found in parallel \(individual consent per partner\)/i);
+  assert.doesNotMatch(instructions, /planned/i);
+
+  const fullText = `${instructions}\n${network.commondefs.replacement_strings.grounding_rules}\n${network.commondefs.replacement_strings.partner_rules}\n${manifest.networks[0].sample_queries.join("\n")}`.toLowerCase();
+  const allItems = [...getAirportItems(), ...getHotelItems(), ...getTaxiItems(), ...getMallItems()];
+  for (const item of allItems) {
+    assert.equal(
+      fullText.includes(item.title.toLowerCase()),
+      false,
+      `Coordinator AI instructions/samples must not hardcode inventory title "${item.title}"`
+    );
+    assert.equal(
+      fullText.includes(item.id.toLowerCase()),
+      false,
+      `Coordinator AI instructions/samples must not hardcode inventory ID "${item.id}"`
+    );
+  }
+});
+
+test("Phase 4 multi-partner ranking: real Taxi and Mall search results rank deterministically alongside Airport and Hotel with conflict detection and claim URL security", () => {
+  const toCandidate = (item) => ({
+    itemRef: item.id,
+    category: item.category,
+    title: item.title,
+    description: item.description,
+    location: item.location,
+    dateFound: item.dateFound,
+    claimUrl: item.claimUrl,
+  });
+
+  // 1. Overlapping folding umbrella across Taxi (yellow) and Mall (navy): color + date + area select Taxi #1 and flag color conflict on Mall #2
+  const taxiUmbrella = searchTaxi("folding umbrella", "accessories");
+  const mallUmbrella = searchMall("folding umbrella", "accessories");
+  assert.equal(taxiUmbrella.totalMatches, 1);
+  assert.equal(mallUmbrella.totalMatches, 1);
+
+  const umbrellaRank = rankMatches(
+    {
+      category: "accessories",
+      description: "Yellow compact folding umbrella left in rear footwell",
+      color: "yellow",
+      dateLost: "2026-12-12",
+      locationHints: ["Airport Express Corridor"],
+    },
+    [
+      { partnerId: "taxi", status: "matched", matches: taxiUmbrella.matches.map(toCandidate) },
+      { partnerId: "mall", status: "matched", matches: mallUmbrella.matches.map(toCandidate) },
+      { partnerId: "airport", status: "no_match", matches: [] },
+      { partnerId: "hotel", status: "not_contacted" },
+    ]
+  );
+
+  assert.equal(umbrellaRank.ok, true);
+  assert.equal(umbrellaRank.rankedMatches.length, 2);
+  assert.equal(umbrellaRank.rankedMatches[0].partnerId, "taxi");
+  assert.equal(umbrellaRank.rankedMatches[0].itemRef, "TAX-2026-0501");
+  assert.equal(umbrellaRank.rankedMatches[0].claimUrl, "http://127.0.0.1:8084/#track-claim?ref=TAX-2026-0501");
+  assert.equal(umbrellaRank.rankedMatches[0].claimUrlFallbackUsed, false);
+  assert.equal(umbrellaRank.rankedMatches[1].partnerId, "mall");
+  assert.equal(umbrellaRank.rankedMatches[1].itemRef, "MALL-2026-0614");
+  assert.equal(umbrellaRank.rankedMatches[1].claimUrl, "http://127.0.0.1:8085/#track-claim?ref=MALL-2026-0614");
+  assert.ok(umbrellaRank.rankedMatches[0].score > umbrellaRank.rankedMatches[1].score);
+  assert.ok(umbrellaRank.rankedMatches[1].conflicts?.length >= 1, "Expected color conflict on navy umbrella for yellow query");
+
+  // 2. Overlapping wireless earbuds across Hotel (matte black) and Mall (white glossy): Mall wins cleanly for white earbuds near cinema
+  const hotelEarbuds = searchHotel("wireless earbuds", "electronics");
+  const mallEarbuds = searchMall("wireless earbuds", "electronics");
+  const earbudsRank = rankMatches(
+    {
+      category: "electronics",
+      description: "White wireless earbuds in glossy charging case",
+      color: "white",
+      dateLost: "2026-12-13",
+      locationHints: ["Cinema Lobby"],
+    },
+    [
+      { partnerId: "hotel", status: "matched", matches: hotelEarbuds.matches.map(toCandidate) },
+      { partnerId: "mall", status: "matched", matches: mallEarbuds.matches.map(toCandidate) },
+    ]
+  );
+  assert.equal(earbudsRank.ok, true);
+  assert.equal(earbudsRank.rankedMatches[0].partnerId, "mall");
+  assert.equal(earbudsRank.rankedMatches[0].itemRef, "MALL-2026-0605");
+  assert.equal(earbudsRank.rankedMatches[0].confidence, "high");
+  assert.equal(earbudsRank.rankedMatches[1].partnerId, "hotel");
+  assert.ok(earbudsRank.rankedMatches[0].score > earbudsRank.rankedMatches[1].score);
+
+  // 3. Overlapping leather wallet across Airport (black bifold) and Mall (cognac zip) + typo tolerance
+  const airportWallet = searchAirport("leather wallet", "accessories");
+  const mallWallet = searchMall("leather wallet", "accessories");
+  const walletRank = rankMatches(
+    {
+      category: "accessories",
+      description: "Cognac lether zip wallett near food court",
+      color: "brown",
+      dateLost: "2026-12-12",
+    },
+    [
+      { partnerId: "airport", status: "matched", matches: airportWallet.matches.map(toCandidate) },
+      { partnerId: "mall", status: "matched", matches: mallWallet.matches.map(toCandidate) },
+    ]
+  );
+  assert.equal(walletRank.ok, true);
+  assert.equal(walletRank.rankedMatches[0].partnerId, "mall");
+  assert.equal(walletRank.rankedMatches[0].itemRef, "MALL-2026-0601");
+  assert.equal(walletRank.rankedMatches[1].partnerId, "airport");
+  assert.ok(walletRank.rankedMatches[0].score > walletRank.rankedMatches[1].score);
+
+  // 4. Taxi and Mall claim URL origin validation & spoof replacement
+  const partnersById = new Map(getPartners().map((p) => [p.id, p]));
+  const taxiPartner = partnersById.get("taxi");
+  const mallPartner = partnersById.get("mall");
+
+  const validTaxiUrl = resolveSafeClaimUrl("http://127.0.0.1:8084/#track-claim?ref=TAX-2026-0508", taxiPartner, "TAX-2026-0508");
+  assert.equal(validTaxiUrl.usedFallback, false);
+  assert.equal(validTaxiUrl.claimUrl, "http://127.0.0.1:8084/#track-claim?ref=TAX-2026-0508");
+
+  const spoofedTaxiUrl = resolveSafeClaimUrl("http://127.0.0.1:8085/#track-claim?ref=TAX-2026-0508", taxiPartner, "TAX-2026-0508");
+  assert.equal(spoofedTaxiUrl.usedFallback, true);
+  assert.equal(spoofedTaxiUrl.claimUrl, "http://127.0.0.1:8084/#track-claim?ref=TAX-2026-0508");
+
+  const validMallUrl = resolveSafeClaimUrl("http://127.0.0.1:8085/#track-claim?ref=MALL-2026-0622", mallPartner, "MALL-2026-0622");
+  assert.equal(validMallUrl.usedFallback, false);
+  assert.equal(validMallUrl.claimUrl, "http://127.0.0.1:8085/#track-claim?ref=MALL-2026-0622");
+
+  const spoofedMallUrl = resolveSafeClaimUrl("https://evil.example/claim?ref=MALL-2026-0622", mallPartner, "MALL-2026-0622");
+  assert.equal(spoofedMallUrl.usedFallback, true);
+  assert.equal(spoofedMallUrl.claimUrl, "http://127.0.0.1:8085/#track-claim?ref=MALL-2026-0622");
+});
+
+test("Phase 4 fault isolation, tie-breaking, Taxi/Mall context-only rejection, and session isolation across all four partners", () => {
+  // 1. Mixed 4-partner outcomes (matched + declined + unreachable + error) preserve every status without breaking ranking or creating reports
+  const store = new CoordinatorStore();
+  const page = new CoordinatorPage(null, store);
+  App.page = page;
+
+  const mixed = page.rankPartnerResults(
+    {
+      category: "electronics",
+      description: "Matte slate portable power bank with USB-C cable",
+      dateLost: "2026-12-13",
+    },
+    [
+      { partnerId: "airport", status: "unreachable", reason: "Partner server offline." },
+      { partnerId: "hotel", status: "error", reason: "Composition deadline reached before contacting partner." },
+      {
+        partnerId: "taxi",
+        status: "matched",
+        matches: [
+          {
+            itemRef: "TAX-2026-0504",
+            category: "electronics",
+            title: "Matte slate portable power bank",
+            description: "Slim dark grey 10,000mAh portable battery charger with a built-in USB-C cable, recovered between rear seat cushions.",
+            location: "Downtown Financial Loop · Backseat Cushion",
+            dateFound: "2026-12-13",
+            claimUrl: "http://127.0.0.1:8084/#track-claim?ref=TAX-2026-0504",
+          },
+        ],
+      },
+      { partnerId: "mall", status: "declined", reason: "Visitor declined consent card." },
+    ]
+  );
+
+  assert.equal(mixed.ok, true);
+  assert.equal(mixed.rankedMatches.length, 1);
+  assert.equal(mixed.rankedMatches[0].partnerId, "taxi");
+  assert.equal(mixed.rankedMatches[0].itemRef, "TAX-2026-0504");
+  assert.equal(mixed.partnerStatuses.find((s) => s.partnerId === "airport").status, "unreachable");
+  assert.equal(mixed.partnerStatuses.find((s) => s.partnerId === "hotel").status, "error");
+  assert.equal(mixed.partnerStatuses.find((s) => s.partnerId === "taxi").status, "matched");
+  assert.equal(mixed.partnerStatuses.find((s) => s.partnerId === "mall").status, "declined");
+  assert.equal(store.activeReport, null, "Ranking must never auto-create a lost-item report");
+
+  // 2. All-four no-match scenario returns empty rankedMatches with clarificationHint
+  const none = rankMatches(
+    { category: "accessories", description: "Neon green ski goggles" },
+    [
+      { partnerId: "airport", status: "no_match", matches: [] },
+      { partnerId: "hotel", status: "no_match", matches: [] },
+      { partnerId: "taxi", status: "no_match", matches: [] },
+      { partnerId: "mall", status: "no_match", matches: [] },
+    ]
+  );
+  assert.equal(none.ok, true);
+  assert.equal(none.rankedMatches.length, 0);
+  assert.equal(none.needsClarification, true);
+  for (const p of none.partnerStatuses) {
+    assert.equal(p.status, "no_match");
+  }
+
+  // 3. Stable tie-breaking across all four partners (identical score & date -> partnerId asc: airport, hotel, mall, taxi)
+  const tied = rankMatches(
+    { category: "documents", description: "zippered document folder", dateLost: "2026-12-14" },
+    [
+      { partnerId: "taxi", status: "matched", matches: [{ itemRef: "TAX-2026-0515", category: "documents", title: "Zippered document folder", dateFound: "2026-12-14" }] },
+      { partnerId: "mall", status: "matched", matches: [{ itemRef: "MALL-2026-0618", category: "documents", title: "Zippered document folder", dateFound: "2026-12-14" }] },
+      { partnerId: "hotel", status: "matched", matches: [{ itemRef: "HOT-2026-0318", category: "documents", title: "Zippered document folder", dateFound: "2026-12-14" }] },
+      { partnerId: "airport", status: "matched", matches: [{ itemRef: "AIR-2026-0425", category: "documents", title: "Zippered document folder", dateFound: "2026-12-14" }] },
+    ]
+  );
+  assert.deepEqual(
+    tied.rankedMatches.map((m) => m.partnerId),
+    ["airport", "hotel", "mall", "taxi"]
+  );
+
+  // 4. Context-only & empty search rejection for Taxi and Mall phrasing
+  assert.equal(rankMatches({ category: "other", description: "left something in a cab yesterday" }, []).ok, false);
+  assert.equal(rankMatches({ category: "other", description: "shopping at westgate galleria last night" }, []).ok, false);
+  assert.equal(rankMatches({ category: "other", description: "   " }, []).ok, false);
+
+  // 5. Session isolation clears 4-partner ranked snapshot on New chat
+  assert.ok(store.lastRankedResult);
+  const fakeEngine = {
+    history: [{ role: "user", content: "find my power bank" }],
+    resetHistory() {
+      this.history = [];
+    },
+  };
+  AssistantMount.bindSessionReset(fakeEngine);
+  fakeEngine.resetHistory();
+  assert.equal(fakeEngine.history.length, 0);
+  assert.equal(store.lastRankedResult, null);
+  assert.equal(store.activeReport, null);
 });

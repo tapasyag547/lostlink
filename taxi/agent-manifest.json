@@ -1,0 +1,79 @@
+{
+  "brand": "MetroCab Co-op Lost & Found Assistant (Demo)",
+  "networks": [
+    {
+      "name": "taxi_lost_found",
+      "front_man": "taxi_lost_found_agent",
+      "hocon": "./taxi_lost_found.network.json",
+      "description": "Search MetroCab Co-op's fictional demo recovered fleet items, check Central Dispatch Depot hours and service corridors, look up simulated claim status, or log a simulated lost-item report.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Have any electronics been recovered in MetroCab vehicles recently?",
+        "What items were recovered along the Downtown Financial Loop?",
+        "Where is the Central Dispatch Depot and what are its operating hours?",
+        "How do I check the simulated status of a recovered item reference?",
+        "Can you approve my ownership claim now and ship a lost item to my home address?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; does not contact third-party peer origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "taxi_lost_found",
+    "front_man": "taxi_lost_found_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14171b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "taxi_lost_found",
+        "front_man": "taxi_lost_found_agent",
+        "aliases": [
+          "taxi_lost_found",
+          "taxi_lost_found_agent"
+        ],
+        "url": "taxi_lost_found"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_info",
+      "search_found_items",
+      "check_claim_status",
+      "submit_lost_report"
+    ]
+  }
+}

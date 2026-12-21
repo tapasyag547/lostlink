@@ -23,12 +23,17 @@ export const OBJECT_CONCEPTS = Object.freeze({
   earbuds: ["earbuds", "earbud", "earphones", "earphone", "airpods", "buds", "audio", "music"],
   backpack: ["backpack", "backpacks", "rucksack", "knapsack", "daypack", "bookbag", "pack"],
   tote: ["tote", "totes", "handbag", "carryall", "beachbag", "shopper", "satchel"],
+  messenger_bag: ["messenger", "briefcase", "satchel", "shoulder", "commuter", "crossbody", "workbag", "carryall"],
   bag_general: ["bag", "bags", "luggage", "carry"],
   laptop: ["laptop", "laptops", "notebook", "computer", "macbook", "ultrabook", "chromebook", "pc", "sleeve"],
-  charger: ["charger", "chargers", "charge", "charging", "adapter", "adapters", "cable", "cables", "cord", "cords", "plug", "brick", "power", "usb"],
-  watch: ["wristwatch", "watch", "watches", "timepiece", "chronograph", "dial", "strap"],
+  tablet: ["tablet", "tablets", "ereader", "reader", "kindle", "ebook", "ipad"],
+  charger: ["charger", "chargers", "charge", "charging", "adapter", "adapters", "cable", "cables", "cord", "cords", "plug", "brick", "power", "usb", "battery", "powerbank"],
+  powerbank: ["powerbank", "power", "bank", "battery", "charger", "mah", "recharge", "charge", "usb"],
+  watch: ["wristwatch", "watch", "watches", "timepiece", "chronograph", "dial"],
   scarf: ["scarf", "scarves", "shawl", "wrap", "neckerchief", "stole", "muffler"],
-  document_folio: ["folio", "portfolio", "binder", "binders", "folder", "folders", "notepad", "notepads", "document", "documents", "boarding", "itinerary", "paperwork"],
+  umbrella: ["umbrella", "umbrellas", "brolly", "parasol", "rain", "windproof", "canopy"],
+  keys: ["key", "keys", "keyring", "keychain", "keyfob", "fob", "pouch", "keycase"],
+  document_folio: ["folio", "portfolio", "binder", "binders", "folder", "folders", "organizer", "organiser", "notepad", "notepads", "document", "documents", "boarding", "itinerary", "paperwork", "handouts", "notes", "warranty"],
 });
 
 /**
@@ -36,13 +41,13 @@ export const OBJECT_CONCEPTS = Object.freeze({
  */
 export const COLOR_FAMILIES = Object.freeze({
   black: ["black", "charcoal", "ebony", "jet", "obsidian", "onyx", "dark"],
-  blue: ["blue", "navy", "indigo", "cobalt", "midnight", "royal"],
-  green: ["green", "olive", "forest", "sage", "khaki", "emerald", "moss"],
-  brown: ["brown", "amber", "tan", "espresso", "chestnut", "tortoiseshell", "bronze", "camel"],
+  blue: ["blue", "navy", "indigo", "cobalt", "midnight", "royal", "teal", "turquoise", "cyan"],
+  green: ["green", "olive", "forest", "sage", "khaki", "emerald", "moss", "teal"],
+  brown: ["brown", "amber", "tan", "cognac", "walnut", "espresso", "chestnut", "tortoiseshell", "bronze", "camel"],
   white: ["white", "cream", "ivory", "beige", "pearl", "ecru"],
-  grey: ["grey", "gray", "silver", "heather", "metallic", "pewter", "ash"],
-  gold: ["gold", "golden", "brass", "champagne", "yellow"],
-  red: ["red", "crimson", "burgundy", "maroon", "scarlet", "coral", "pink"],
+  grey: ["grey", "gray", "silver", "slate", "heather", "metallic", "pewter", "ash"],
+  gold: ["gold", "golden", "brass", "champagne", "yellow", "canary", "lemon"],
+  red: ["red", "crimson", "burgundy", "maroon", "scarlet", "wine", "coral", "pink"],
   purple: ["purple", "violet", "lavender", "plum"],
   orange: ["orange", "rust", "terracotta"],
 });
@@ -57,6 +62,12 @@ export const LOCATION_CONCEPTS = Object.freeze({
   hotel_dining: ["restaurant", "bistro", "dining", "terrace", "cafe", "breakfast", "dinner"],
   hotel_pool: ["pool", "poolside", "swimming", "rooftop", "cabana", "deck"],
   hotel_conference: ["conference", "meeting", "ballroom", "boardroom", "harbourview", "mezzanine", "suites"],
+  taxi_cabin: ["backseat", "rear", "seat", "footwell", "cushion", "cushions", "pocket", "trunk", "boot"],
+  taxi_corridors: ["corridor", "express", "downtown", "financial", "loop", "station", "rail", "rank", "harborfront", "civic", "center", "midtown", "zone", "route", "depot", "dispatch"],
+  mall_dining: ["food", "court", "mezzanine", "cafe", "seating", "dining", "tables"],
+  mall_cinema: ["cinema", "theater", "theatre", "movie", "ticket", "concourse", "auditorium", "auditoriums", "lobby"],
+  mall_parking: ["parking", "deck", "garage", "elevator", "vestibule", "level", "p2"],
+  mall_atrium: ["atrium", "escalator", "landing", "fountain", "corridor", "retail", "bench", "guest", "services", "counter", "walkways"],
 });
 
 function buildReverseIndex(groups) {
@@ -200,13 +211,14 @@ export function intersectSets(a, b) {
 }
 
 const CONTEXT_ONLY_WORDS = new Set([
-  "airport", "hotel", "taxi", "mall", "harborview", "skyline", "metrocab", "westgate",
+  "airport", "hotel", "taxi", "taxis", "cab", "cabs", "mall", "malls", "harborview", "skyline", "metrocab", "coop", "westgate", "galleria",
+  "shopping", "shop", "shops", "store", "stores",
   "desk", "place", "location", "somewhere", "anywhere", "here", "there",
   "today", "yesterday", "tomorrow", "week", "last", "ago", "morning", "afternoon",
   "evening", "night", "day", "days", "recent", "recently", "earlier", "just", "now",
   "month", "year",
   "travelling", "traveling", "travel", "trip", "flight", "stay", "staying", "visit",
-  "visiting", "remember", "cannot", "can", "cant", "dont", "don", "not", "sure",
+  "visiting", "ride", "riding", "commute", "commuting", "driver", "fare", "remember", "cannot", "can", "cant", "dont", "don", "not", "sure",
   "know", "think", "seem", "seems", "might", "maybe", "probably", "exactly", "where",
   "what", "when", "all", "details", "detail", "info", "information", "help", "find",
   "search", "check", "look", "looking", "please", "have", "had", "been", "while",

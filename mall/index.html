@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Westgate Galleria Mall — Lost &amp; Found | LostLink Partner (Demo)</title>
+  <meta name="description" content="Westgate Galleria Mall Lost & Found (Fictional Demo): search items recovered across retail corridors, food court, cinema lobby, and parking decks, log a simulated lost-item report, or track a claim.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Fictional Demo Notice Bar -->
+  <div class="demo-ribbon" role="note">
+    <div class="container demo-ribbon-inner">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <span><strong>Fictional Demo Partner:</strong> Westgate Galleria Mall is a simulated LostLink retail partner. All inventory records, reports, and claim requests exist only in this browser tab.</span>
+    </div>
+  </div>
+
+  <!-- 1. Navigation & Branding -->
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a href="#home" class="brand-group" aria-label="Westgate Galleria Mall Lost and Found Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </span>
+        <span class="brand-titles">
+          <span class="brand-name">Westgate Galleria Mall</span>
+          <span class="brand-sub">Lost &amp; Found · <span class="brand-lostlink">LostLink Partner</span></span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#found-items" class="nav-link">Found Items</a></li>
+          <li><a href="#report-lost" class="nav-link">Report Lost</a></li>
+          <li><a href="#track-claim" class="nav-link">Track Claim</a></li>
+          <li><a href="#desk-info" class="nav-link">Guest Services</a></li>
+          <li><a href="#assistant-section" class="nav-link nav-link-gold">AI Assistant</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section & Live Inventory Search -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Westgate Galleria Mall · Guest Services Recovery
+          </p>
+          <h1 id="hero-heading" class="hero-title">
+            Misplaced an item while visiting?<br>
+            <span class="hero-accent">Search our galleria log.</span>
+          </h1>
+          <p class="hero-lead">
+            Browse items turned in across our food court, cinema lobby, parking decks, escalator landings, guest services desk, and retail corridors—or ask our Guest Services AI Assistant below.
+          </p>
+
+          <form class="hero-search" role="search" aria-label="Search recovered mall items">
+            <label for="hero-search-input" class="sr-only">Describe your lost item or mall area</label>
+            <input
+              id="hero-search-input"
+              type="search"
+              maxlength="200"
+              placeholder="Search e.g. wallet, earbuds, tote bag, food court, cinema lobby, P2..."
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-gold">Search Inventory</button>
+          </form>
+
+          <div class="shortcut-row" aria-label="Category shortcuts">
+            <span class="shortcut-label">Quick filters:</span>
+            <button type="button" class="shortcut-chip" data-category="bags">Bags</button>
+            <button type="button" class="shortcut-chip" data-category="electronics">Electronics</button>
+            <button type="button" class="shortcut-chip" data-category="documents">Documents</button>
+            <button type="button" class="shortcut-chip" data-category="accessories">Accessories</button>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Guest Services Recovery Overview">
+          <div class="hero-card-head">
+            <span class="hero-card-badge">LostLink Mall Partner · Port 8085</span>
+            <h2 class="hero-card-title">Main Atrium Guest Services</h2>
+            <p class="hero-card-sub">Level 1 · Beside Central Fountain</p>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Guest Services</dt>
+              <dd>Daily 09:30 – 21:30 Local</dd>
+            </div>
+            <div>
+              <dt>Security Drop-off</dt>
+              <dd>Logged Until 23:00 Daily</dd>
+            </div>
+            <div>
+              <dt>Covered Zones</dt>
+              <dd>Food Court · Cinema · P1–P3 · Atrium</dd>
+            </div>
+            <div>
+              <dt>Ownership Check</dt>
+              <dd>In-person only at Desk (Demo)</dd>
+            </div>
+          </dl>
+
+          <p class="hero-card-note">
+            Westgate Galleria Mall exposes only read-only, PII-free search summaries to the LostLink Coordinator over an origin-locked bridge.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. How It Works -->
+    <section class="section section-alt" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Visitor Recovery Process
+          </p>
+          <h2 id="how-heading" class="section-title">How galleria recovery works</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Search recovered inventory</h3>
+            <p class="step-desc">Filter recently logged items by keyword, color, category, or mall zone without sharing personal details or payment receipts.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Identify a matching code</h3>
+            <p class="step-desc">Review public-safe exterior descriptions and item codes (such as <span class="mono">MALL-2026-0601</span>) or log a simulated lost-item report.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Verify at Guest Services</h3>
+            <p class="step-desc">Submit a simulated local claim request and visit Level 1 Main Atrium Guest Services. Ownership is never automatically approved online.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Recently Recovered Items Board -->
+    <section class="section" id="found-items" aria-labelledby="found-heading">
+      <div class="container">
+        <div class="board-header">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              Public-Safe Demo Inventory
+            </p>
+            <h2 id="found-heading" class="section-title">Recently recovered mall items</h2>
+            <p class="section-subtitle">
+              General exterior descriptions only. Shopper details, payment cards, and serial numbers are never published.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter recovered items by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Items</button>
+            <button type="button" class="filter-btn" data-filter="bags" aria-pressed="false">Bags</button>
+            <button type="button" class="filter-btn" data-filter="electronics" aria-pressed="false">Electronics</button>
+            <button type="button" class="filter-btn" data-filter="documents" aria-pressed="false">Documents</button>
+            <button type="button" class="filter-btn" data-filter="accessories" aria-pressed="false">Accessories</button>
+          </div>
+        </div>
+
+        <div id="found-items-results" class="items-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. Report a Lost Item -->
+    <section class="section section-alt" id="report-lost" aria-labelledby="report-heading">
+      <div class="container split-layout">
+        <div class="split-intro">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Simulated Local Intake
+          </p>
+          <h2 id="report-heading" class="section-title">Report a lost item</h2>
+          <p class="section-subtitle">
+            Didn't see your item in the current log? Record a general description in this browser tab so our demo Guest Services desk can check inventory for potential matches.
+          </p>
+          <div class="notice-card" role="note">
+            <strong>Privacy &amp; Demo Notice:</strong> Do not enter payment card numbers, phone numbers, home addresses, or ID documents. Reports are stored in memory for this browser tab only and clear on page reload.
+          </div>
+        </div>
+
+        <form id="report-lost-form" class="panel-card form-stack" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="report-category">Item category <span class="req" aria-hidden="true">*</span></label>
+              <select id="report-category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="bags">Bags &amp; Totes</option>
+                <option value="electronics">Electronics</option>
+                <option value="documents">Documents &amp; Organizers</option>
+                <option value="accessories">Accessories</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="report-date">Approximate date lost <span class="req" aria-hidden="true">*</span></label>
+              <input id="report-date" name="date" type="date" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="report-location">Last-seen mall area <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="report-location"
+              name="location"
+              type="text"
+              maxlength="120"
+              placeholder="e.g., Food Court, Westgate Cinema Lobby, Level P2 Parking Deck"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="report-description">General item description <span class="req" aria-hidden="true">*</span></label>
+            <textarea
+              id="report-description"
+              name="description"
+              rows="3"
+              maxlength="500"
+              placeholder="Describe visible exterior details such as color, material, or case (no PII)"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-teal">Log Simulated Lost Report</button>
+            <span class="form-hint">Simulated in-memory demo report (clears on page reload).</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Track Claim & Local Simulated Claim Request -->
+    <section class="section" id="track-claim" aria-labelledby="claim-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Guest Services Claim Verification
+          </p>
+          <h2 id="claim-heading" class="section-title">Track status or start a simulated claim</h2>
+          <p class="section-subtitle">
+            Check the status of a recovered item code (<span class="mono">MALL-2026-...</span>) or a simulated claim receipt (<span class="mono">CLM-WGM-...</span>), or submit a local simulated claim request below.
+          </p>
+        </div>
+
+        <div class="claim-grid">
+          <!-- Left: Track Status -->
+          <div class="panel-card">
+            <h3 class="panel-title">Check Claim or Item Status</h3>
+            <form id="track-claim-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="claim-reference-input">Reference code</label>
+                <div class="inline-field">
+                  <input
+                    id="claim-reference-input"
+                    name="reference"
+                    type="text"
+                    maxlength="40"
+                    placeholder="e.g., MALL-2026-0601 or CLM-WGM-4001"
+                    autocomplete="off"
+                  >
+                  <button type="submit" class="btn btn-gold">Check Status</button>
+                </div>
+              </div>
+            </form>
+
+            <ol class="claim-timeline" aria-label="Verification stages">
+              <li class="timeline-step is-current">
+                <span class="timeline-dot" aria-hidden="true">1</span>
+                <div>
+                  <strong>Cataloged at Guest Services</strong>
+                  <p>Item recorded in Westgate Galleria Mall's demo inventory.</p>
+                </div>
+              </li>
+              <li class="timeline-step">
+                <span class="timeline-dot" aria-hidden="true">2</span>
+                <div>
+                  <strong>Pending Mall Verification</strong>
+                  <p>Simulated claim logged; awaiting in-person check at Main Atrium.</p>
+                </div>
+              </li>
+              <li class="timeline-step">
+                <span class="timeline-dot" aria-hidden="true">3</span>
+                <div>
+                  <strong>Verified &amp; Returned</strong>
+                  <p>Released only after direct ownership verification at the desk.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Right: Local-Only Simulated Claim Request -->
+          <div class="panel-card">
+            <h3 class="panel-title">Submit Simulated Claim Request</h3>
+            <p class="panel-lead">
+              Local page workflow only—never submitted automatically by AI agents. All requests remain pending verification by Mall Guest Services staff.
+            </p>
+            <form id="claim-request-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="claim-item-id">Recovered item code <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  id="claim-item-id"
+                  name="itemId"
+                  type="text"
+                  maxlength="40"
+                  placeholder="e.g., MALL-2026-0601"
+                  required
+                >
+              </div>
+              <div class="field">
+                <label for="claim-description-note">General verification note <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="claim-description-note"
+                  name="descriptionNote"
+                  rows="3"
+                  maxlength="400"
+                  placeholder="Describe where in the mall you last had the item and general non-sensitive features (min. 10 characters)"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn btn-teal">Submit Simulated Claim</button>
+                <span class="form-hint">Never automatically approves ownership.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Mall Guest Services Desk Information -->
+    <section class="section section-alt" id="desk-info" aria-labelledby="desk-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Guest Services Contact &amp; Coverage
+          </p>
+          <h2 id="desk-heading" class="section-title">Westgate Galleria Guest Services Desk</h2>
+        </div>
+
+        <div class="desk-grid">
+          <article class="panel-card">
+            <h3 class="panel-title">Desk Location &amp; Hours</h3>
+            <dl class="desk-list">
+              <div>
+                <dt>Location</dt>
+                <dd>Level 1 · Main Atrium Guest Services &amp; Security Desk (beside Central Fountain)</dd>
+              </div>
+              <div>
+                <dt>Operating Hours</dt>
+                <dd>Daily, 09:30 – 21:30 local time (Security desk log-in until 23:00)</dd>
+              </div>
+              <div>
+                <dt>Guest Services Phone (Demo)</dt>
+                <dd class="mono">+1 (555) 016-8500</dd>
+              </div>
+              <div>
+                <dt>Guest Services Email (Demo)</dt>
+                <dd class="mono">guestservices-lostfound@westgate-galleria.example</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="panel-card">
+            <h3 class="panel-title">Mall Coverage Zones</h3>
+            <ul class="areas-list">
+              <li><strong>Food Court</strong> — North Mezzanine Dining &amp; Café Seating</li>
+              <li><strong>Westgate Cinema Lobby</strong> — Ticket Concourse &amp; Auditorium Hallways</li>
+              <li><strong>Parking Decks</strong> — Levels P1–P3 Elevator Vestibules &amp; Payment Kiosks</li>
+              <li><strong>Escalator Landings</strong> — Central Atrium Levels 1–3 Concourses</li>
+              <li><strong>Guest Services</strong> — Main Atrium Information &amp; Stroller Check Counter</li>
+              <li><strong>Retail Corridors</strong> — East &amp; West Galleria Walkways and Fountain Benches</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Embedded AI Assistant -->
+    <section class="section" id="assistant-section" aria-labelledby="assistant-heading">
+      <div class="container">
+        <section id="assistant" class="assistant-shell">
+          <div class="assistant-header">
+            <div class="assistant-brand">
+              <span class="assistant-badge-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+              </span>
+              <div>
+                <h2 id="assistant-heading" class="assistant-title">Westgate Galleria AI Assistant</h2>
+                <p class="assistant-subtitle">Search recovered mall items, check Guest Services hours and zones, or log a simulated lost report.</p>
+              </div>
+            </div>
+            <p id="assistant-status" class="assistant-status" role="status">
+              Connecting the guest services assistant...
+            </p>
+          </div>
+
+          <div id="agent-app" class="assistant-mount"></div>
+
+          <p class="assistant-footnote">
+            Bring Your Own Key (BYOK): Your API key stays in this browser. Irreversible actions require your explicit confirmation before running.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Westgate Galleria Mall — Lost &amp; Found (Demo)</p>
+        <p class="footer-copy">
+          Independent Open Agentic Web partner for LostLink. Fictional demonstration data only; not connected to any real shopping mall or retail system.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="http://localhost:8081/" rel="noopener noreferrer">LostLink Coordinator</a>
+        <a href="#found-items">Inventory</a>
+        <a href="#track-claim">Track Claim</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

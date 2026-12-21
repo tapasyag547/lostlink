@@ -21,7 +21,7 @@
         <line x1="12" y1="8" x2="12" y2="12"/>
         <line x1="12" y1="16" x2="12.01" y2="16"/>
       </svg>
-      <span><strong>Open Agentic Web Demo:</strong> LostLink currently connects to two active demo partners (Airport and Hotel). Taxi and Mall are planned integrations.</span>
+      <span><strong>Open Agentic Web Demo:</strong> LostLink connects to four active fictional demo partners (Airport, Hotel, Taxi, and Mall) with consent-gated read-only bridges.</span>
     </div>
   </div>
 
@@ -84,17 +84,17 @@
             </p>
           </div>
 
-          <div class="hero-visual" role="img" aria-label="LostLink discovery network diagram showing the central Coordinator connected to two active demo partners (Airport and Hotel) and two planned partner integrations (Taxi and Mall).">
+          <div class="hero-visual" role="img" aria-label="LostLink discovery network diagram showing the central Coordinator connected to all four active demo partners (Airport, Hotel, Taxi, and Mall).">
             <div class="network-canvas">
               <div class="network-canvas-header">
                 <span class="network-canvas-title">Discovery Network Topology</span>
-                <span class="network-canvas-badge">2 Active Demos · 2 Planned</span>
+                <span class="network-canvas-badge">4 Active Demo Partners</span>
               </div>
 
               <div class="network-stage">
                 <svg class="network-svg" viewBox="0 0 520 330" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
-                    <linearGradient id="ll-active-link" x1="168" y1="165" x2="352" y2="66" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="ll-active-link" x1="168" y1="165" x2="354" y2="165" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#b8f229"/>
                       <stop offset="100%" stop-color="#2a9d8f"/>
                     </linearGradient>
@@ -111,25 +111,27 @@
                   <circle cx="155" cy="165" r="78" stroke="rgba(148, 163, 184, 0.10)" stroke-dasharray="3 5"/>
                   <circle cx="155" cy="165" r="132" stroke="rgba(148, 163, 184, 0.07)" stroke-dasharray="3 6"/>
 
-                  <!-- Planned partner dashed links (Taxi, Mall) -->
-                  <path class="net-line net-line-planned" d="M 205 174 C 275 174, 285 204, 354 204" stroke="rgba(148, 163, 184, 0.34)" stroke-width="1.5" stroke-dasharray="5 5"/>
-                  <path class="net-line net-line-planned" d="M 196 190 C 260 225, 285 272, 354 272" stroke="rgba(148, 163, 184, 0.30)" stroke-width="1.5" stroke-dasharray="5 5"/>
-
-                  <!-- Active Airport & Hotel solid glowing links -->
+                  <!-- Active Airport, Hotel, Taxi & Mall solid glowing links -->
                   <path class="net-line-glow" d="M 196 140 C 260 105, 285 66, 354 66" stroke="#b8f229" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round"/>
                   <path class="net-line net-line-active" d="M 196 140 C 260 105, 285 66, 354 66" stroke="url(#ll-active-link)" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="net-line-glow" d="M 205 156 C 275 156, 285 136, 354 136" stroke="#b8f229" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round"/>
                   <path class="net-line net-line-active" d="M 205 156 C 275 156, 285 136, 354 136" stroke="url(#ll-active-link)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path class="net-line-glow" d="M 205 174 C 275 174, 285 204, 354 204" stroke="#b8f229" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round"/>
+                  <path class="net-line net-line-active" d="M 205 174 C 275 174, 285 204, 354 204" stroke="url(#ll-active-link)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path class="net-line-glow" d="M 196 190 C 260 225, 285 272, 354 272" stroke="#b8f229" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round"/>
+                  <path class="net-line net-line-active" d="M 196 190 C 260 225, 285 272, 354 272" stroke="url(#ll-active-link)" stroke-width="2.4" stroke-linecap="round"/>
 
-                  <!-- Animated signal dots along active Airport & Hotel connections -->
+                  <!-- Animated signal dots along active partner connections -->
                   <circle class="net-pulse-dot" cx="275" cy="103" r="4" fill="#b8f229" filter="url(#ll-glow)"/>
                   <circle class="net-pulse-dot" cx="278" cy="146" r="4" fill="#b8f229" filter="url(#ll-glow)"/>
+                  <circle class="net-pulse-dot" cx="278" cy="190" r="4" fill="#b8f229" filter="url(#ll-glow)"/>
+                  <circle class="net-pulse-dot" cx="275" cy="232" r="4" fill="#b8f229" filter="url(#ll-glow)"/>
 
                   <!-- Connection terminal dots -->
                   <circle cx="354" cy="66" r="4" fill="#b8f229"/>
                   <circle cx="354" cy="136" r="4" fill="#b8f229"/>
-                  <circle cx="354" cy="204" r="3" fill="#475569"/>
-                  <circle cx="354" cy="272" r="3" fill="#475569"/>
+                  <circle cx="354" cy="204" r="4" fill="#b8f229"/>
+                  <circle cx="354" cy="272" r="4" fill="#b8f229"/>
                 </svg>
 
                 <!-- Central Coordinator Node -->
@@ -166,22 +168,22 @@
                     <span class="net-pill net-pill-active">Active</span>
                   </div>
 
-                  <div class="net-node net-node-planned">
-                    <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
+                  <div class="net-node net-node-active">
+                    <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
                     <div class="net-node-meta">
                       <span class="net-node-label">Taxi</span>
-                      <span class="net-node-sub">Partner Agent</span>
+                      <span class="net-node-sub">MetroCab Co-op · Demo</span>
                     </div>
-                    <span class="net-pill net-pill-planned">Planned</span>
+                    <span class="net-pill net-pill-active">Active</span>
                   </div>
 
-                  <div class="net-node net-node-planned">
-                    <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
+                  <div class="net-node net-node-active">
+                    <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
                     <div class="net-node-meta">
                       <span class="net-node-label">Mall</span>
-                      <span class="net-node-sub">Partner Agent</span>
+                      <span class="net-node-sub">Westgate Galleria · Demo</span>
                     </div>
-                    <span class="net-pill net-pill-planned">Planned</span>
+                    <span class="net-pill net-pill-active">Active</span>
                   </div>
                 </div>
               </div>
@@ -189,11 +191,7 @@
               <div class="network-canvas-footer">
                 <span class="net-legend-item">
                   <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
-                  Implemented demo bridge
-                </span>
-                <span class="net-legend-item">
-                  <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
-                  Planned integration
+                  4 active consent-gated read-only demo bridges
                 </span>
               </div>
             </div>
@@ -309,7 +307,7 @@
                     type="text"
                     maxlength="240"
                     class="field-control"
-                    placeholder="e.g., Terminal 2, Gate B14, Hotel lobby"
+                    placeholder="e.g., Terminal 2, Hotel lobby, Taxi backseat, Mall food court"
                   >
                 </div>
               </div>
@@ -378,7 +376,7 @@
       </div>
     </section>
 
-    <!-- 4. Connected Discovery Network (Airport & Hotel Active · Taxi, Mall Planned) -->
+    <!-- 4. Connected Discovery Network (Airport, Hotel, Taxi & Mall Active) -->
     <section class="section network-section" id="partners" aria-labelledby="partners-heading">
       <div class="container">
         <div class="section-header section-header-row">
@@ -389,17 +387,17 @@
             </p>
             <h2 id="partners-heading" class="section-title">Connected discovery network</h2>
             <p class="section-subtitle">
-              LostLink coordinates searches across independent lost-and-found partners, with your permission.
+              LostLink coordinates searches across four independent lost-and-found partners, with your individual permission.
             </p>
           </div>
-          <span class="policy-pill">Closed Peer Policy · 2 Active · 2 Planned</span>
+          <span class="policy-pill">Closed Peer Policy · 4 Active Partners</span>
         </div>
 
         <!-- Network Architecture Diagram -->
-        <div class="discovery-diagram" role="img" aria-label="Connected discovery network diagram showing LostLink Coordinator connected with solid electric-lime links to two active demo partners (Airport on port 8082 and Hotel on port 8083), and with dashed links to two planned partners (Taxi and Mall).">
+        <div class="discovery-diagram" role="img" aria-label="Connected discovery network diagram showing LostLink Coordinator connected with solid electric-lime links to all four active demo partners: Airport (port 8082), Hotel (port 8083), Taxi (port 8084), and Mall (port 8085).">
           <div class="diagram-bar">
             <span class="diagram-bar-title">Partner Discovery Architecture</span>
-            <span class="diagram-bar-meta">Consent-Gated · Read-Only Bridge</span>
+            <span class="diagram-bar-meta">Consent-Gated · Read-Only Bridges</span>
           </div>
 
           <div class="diagram-body">
@@ -422,29 +420,29 @@
             <!-- Fan-out SVG Connectors (Desktop) -->
             <svg class="diagram-connectors" viewBox="0 0 1000 88" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <linearGradient id="ll-net-active" x1="500" y1="0" x2="125" y2="88" gradientUnits="userSpaceOnUse">
+                <linearGradient id="ll-net-active" x1="500" y1="0" x2="500" y2="88" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#2a9d8f"/>
                   <stop offset="100%" stop-color="#b8f229"/>
                 </linearGradient>
               </defs>
-              <!-- Planned dashed connectors (Taxi, Mall) -->
-              <path d="M 500 0 C 500 44, 625 34, 625 88" stroke="rgba(148, 163, 184, 0.34)" stroke-width="1.6" stroke-dasharray="6 6"/>
-              <path d="M 500 0 C 500 48, 875 26, 875 88" stroke="rgba(148, 163, 184, 0.30)" stroke-width="1.6" stroke-dasharray="6 6"/>
-
-              <!-- Active solid electric-lime connectors (Airport & Hotel) -->
+              <!-- Active solid electric-lime connectors (Airport, Hotel, Taxi & Mall) -->
               <path d="M 500 0 C 500 48, 125 26, 125 88" stroke="#b8f229" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round"/>
               <path d="M 500 0 C 500 48, 125 26, 125 88" stroke="url(#ll-net-active)" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M 500 0 C 500 44, 375 34, 375 88" stroke="#b8f229" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round"/>
               <path d="M 500 0 C 500 44, 375 34, 375 88" stroke="url(#ll-net-active)" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 500 0 C 500 44, 625 34, 625 88" stroke="#b8f229" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 500 0 C 500 44, 625 34, 625 88" stroke="url(#ll-net-active)" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 500 0 C 500 48, 875 26, 875 88" stroke="#b8f229" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 500 0 C 500 48, 875 26, 875 88" stroke="url(#ll-net-active)" stroke-width="2.6" stroke-linecap="round"/>
 
               <!-- Terminal dots -->
               <circle class="net-pulse-dot" cx="125" cy="84" r="4.5" fill="#b8f229"/>
               <circle class="net-pulse-dot" cx="375" cy="84" r="4.5" fill="#b8f229"/>
-              <circle cx="625" cy="84" r="3.2" fill="#475569"/>
-              <circle cx="875" cy="84" r="3.2" fill="#475569"/>
+              <circle class="net-pulse-dot" cx="625" cy="84" r="4.5" fill="#b8f229"/>
+              <circle class="net-pulse-dot" cx="875" cy="84" r="4.5" fill="#b8f229"/>
             </svg>
 
-            <!-- Four Partner Nodes -->
+            <!-- Four Active Partner Nodes -->
             <div class="diagram-nodes-grid">
               <div class="diagram-node diagram-node-active">
                 <div class="diagram-node-top">
@@ -479,9 +477,9 @@
                 <span class="diagram-node-port mono">Port 8083 · Live Bridge</span>
               </div>
 
-              <div class="diagram-node diagram-node-planned">
+              <div class="diagram-node diagram-node-active">
                 <div class="diagram-node-top">
-                  <span class="diagram-node-icon" aria-hidden="true">
+                  <span class="diagram-node-icon diagram-node-icon-active" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
                       <circle cx="7" cy="17" r="2"/>
@@ -489,27 +487,27 @@
                       <circle cx="17" cy="17" r="2"/>
                     </svg>
                   </span>
-                  <span class="net-pill net-pill-planned">Planned</span>
+                  <span class="net-pill net-pill-active">Active</span>
                 </div>
                 <h3 class="diagram-node-title">Taxi</h3>
-                <p class="diagram-node-desc">Not implemented.</p>
-                <span class="diagram-node-port">Future partner agent</span>
+                <p class="diagram-node-desc">MetroCab Co-op (Demo)</p>
+                <span class="diagram-node-port mono">Port 8084 · Live Bridge</span>
               </div>
 
-              <div class="diagram-node diagram-node-planned">
+              <div class="diagram-node diagram-node-active">
                 <div class="diagram-node-top">
-                  <span class="diagram-node-icon" aria-hidden="true">
+                  <span class="diagram-node-icon diagram-node-icon-active" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
                       <line x1="3" y1="6" x2="21" y2="6"/>
                       <path d="M16 10a4 4 0 0 1-8 0"/>
                     </svg>
                   </span>
-                  <span class="net-pill net-pill-planned">Planned</span>
+                  <span class="net-pill net-pill-active">Active</span>
                 </div>
                 <h3 class="diagram-node-title">Mall</h3>
-                <p class="diagram-node-desc">Not implemented.</p>
-                <span class="diagram-node-port">Future partner agent</span>
+                <p class="diagram-node-desc">Westgate Galleria Mall (Demo)</p>
+                <span class="diagram-node-port mono">Port 8085 · Live Bridge</span>
               </div>
             </div>
           </div>
@@ -517,11 +515,7 @@
           <div class="diagram-footer">
             <span class="net-legend-item">
               <span class="net-status-dot net-status-dot-live" aria-hidden="true"></span>
-              Solid electric-lime link: Active Demo Partners (Airport &amp; Hotel)
-            </span>
-            <span class="net-legend-item">
-              <span class="net-status-dot net-status-dot-planned" aria-hidden="true"></span>
-              Dashed link: Planned Partner Integration (Not implemented)
+              Solid electric-lime links: All 4 Active Demo Partners (Airport, Hotel, Taxi &amp; Mall)
             </span>
           </div>
         </div>
@@ -562,7 +556,7 @@
           </div>
           <div class="results-status-item">
             <span class="results-status-label">Active Partners</span>
-            <span class="results-status-value">Airport &amp; Hotel (Demo) · 2 Planned</span>
+            <span class="results-status-value">Airport, Hotel, Taxi &amp; Mall (4 Active Demos)</span>
           </div>
           <div class="results-status-item">
             <span class="results-status-label">Scoring Formula</span>
@@ -621,7 +615,7 @@
               <div class="assistant-welcome-copy">
                 <h3 class="assistant-welcome-title">Let's help you find what you've lost.</h3>
                 <p class="assistant-welcome-desc">
-                  Describe your item to save a local search profile and query our active <strong>Airport (Demo)</strong> partner with your consent. Hotel, Taxi, and Mall are planned integrations.
+                  Describe your item to search across our four active demo partners—<strong>Airport, Hotel, Taxi, and Mall</strong>—with your individual consent, deterministic ranking, and direct partner claim links.
                 </p>
               </div>
               <div class="assistant-prompts" role="group" aria-label="Suggested prompts">
@@ -646,7 +640,7 @@
                 <button
                   type="button"
                   class="prompt-card"
-                  data-prompt="Search for recovered items matching my lost-item description at the airport."
+                  data-prompt="Search for recovered items matching my lost-item description across connected partners."
                   onclick="(function(b){var i=document.getElementById('ns-input');if(i){i.value=b.dataset.prompt;i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));}})(this)"
                 >
                   <span class="prompt-card-icon" aria-hidden="true">
